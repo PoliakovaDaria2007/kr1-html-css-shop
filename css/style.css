@@ -1400,57 +1400,63 @@ footer.site-footer {
 
 @media (max-width: 768px) {
   /* --- ШАПКА --- */
+  .site-header {
+    position: relative; /* Чтобы иконки позиционировались относительно шапки */
+  }
+
   .site-header__inner {
     display: flex;
-    flex-wrap: wrap;       /* Позволяем элементам переноситься на новые строки */
-    align-items: center;
-    justify-content: space-between;
+    flex-direction: column; /* Выстраиваем в колонку: логотип, поиск, меню */
     padding: var(--space-md);
     gap: var(--space-sm);
+    /* Оставляем место справа для иконок, чтобы они не наезжали на логотип */
+    padding-right: 100px; 
   }
 
-  /* 1. Логотип — всегда слева */
+  /* Логотип */
   .site-header__logo {
-    order: 1;
-    margin-bottom: 0;
+    align-self: flex-start; /* Прижимаем логотип влево */
+    margin-bottom: var(--space-xs);
   }
 
-  /* 2. Иконки — всегда справа */
+  /* ИКОНКИ: Жестко фиксируем в правом верхнем углу */
   .site-header__actions {
-    order: 2;
-    margin-left: auto;     /* ВОТ ЭТО свойство прижимает иконки к правому краю */
-    margin-top: 0;
+    position: absolute;
+    top: var(--space-md); /* Отступ сверху такой же, как у шапки */
+    right: var(--space-md); /* Отступ справа */
+    display: flex;
     gap: var(--space-sm);
+    margin: 0;
   }
 
-  /* 3. Поиск (если есть) — на всю ширину под логотипом */
+  /* Поиск (если есть) — на всю ширину */
   .site-search {
-    order: 3;
     width: 100%;
     max-width: none;
     margin: var(--space-xs) 0;
   }
 
-  /* 4. Навигация — всегда на новой строке по центру */
+  /* Навигация — на всю ширину */
   .site-nav {
-    order: 4;
     width: 100%;
-    justify-content: center;
+    justify-content: flex-start;
     margin-top: var(--space-xs);
   }
 
   .site-nav__list {
-    width: 100%;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--space-sm);
+    width: 100%;
   }
 
   .site-nav__link {
     padding: var(--space-xs) var(--space-sm);
     font-size: 13px;
   }
+  
+  /* ... (Остальные стили для футера, модалок и т.д. оставляете без изменений) ... */
   
   /* --- ФУТЕР --- */
   .site-footer__inner {
