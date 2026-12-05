@@ -243,19 +243,20 @@ footer.site-footer {
   max-width: var(--container-width);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr; /* 3 равные колонки */
+  grid-template-columns: 1fr 1fr 1fr; /* 3 колонки: Лого | Навигация | Контакты */
   gap: var(--space-xl);
   margin-bottom: var(--space-lg);
   align-items: start;
 }
 
-/* Растворяем блок бренда, чтобы его элементы встали в общую сетку */
+/* Левая колонка (Логотип и описание) */
 .site-footer__brand {
-  display: contents; 
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .site-footer__logo {
-  grid-column: 1;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -266,18 +267,16 @@ footer.site-footer {
 }
 
 .site-footer__desc {
-  grid-column: 1;
   font-size: 14px;
   color: rgba(255, 255, 255, 0.7);
-  margin: 0;
+  margin: 8px 0 0 0;
   max-width: 250px;
   line-height: 1.4;
 }
 
+/* Центральная колонка (Навигация) */
 .site-footer__nav {
-  grid-column: 2;
   text-align: center;
-  align-self: start;
 }
 
 .site-footer__nav h3, 
@@ -297,7 +296,7 @@ footer.site-footer {
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  align-items: center; /* Центрируем список в навигации */
+  align-items: center; /* Центрируем список */
 }
 
 .site-footer__list a {
@@ -312,11 +311,11 @@ footer.site-footer {
   text-decoration: none;
 }
 
+/* Правая колонка (Контакты) */
 .site-footer__contacts {
-  grid-column: 3;
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* Контакты прижаты влево внутри своей колонки */
+  align-items: flex-start;
 }
 
 .contact-item {
