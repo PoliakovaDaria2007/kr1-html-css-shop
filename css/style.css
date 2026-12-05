@@ -259,7 +259,6 @@ a:focus-visible {
 footer.site-footer {
   background-color: var(--color-primary);
   color: var(--color-white);
-  /* Уменьшили отступы: сверху было var(--space-xl) -> стало var(--space-lg) */
   padding: var(--space-lg) var(--space-lg) var(--space-sm);
   border-top: 1px solid var(--color-primary-dark);
 }
@@ -270,16 +269,13 @@ footer.site-footer {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
-  /* Уменьшили отступ между левой и правой колонкой */
   gap: var(--space-lg);
-  /* Уменьшили отступ до нижней полосы с копирайтом */
   margin-bottom: var(--space-lg);
 }
 
 .site-footer__brand {
   display: flex;
   flex-direction: column;
-  /* Уменьшили отступ между логотипом и меню */
   gap: var(--space-md);
   max-width: 300px;
 }
@@ -288,7 +284,7 @@ footer.site-footer {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 1.2rem; /* Немного уменьшили логотип */
+  font-size: 1.2rem;
   font-weight: bold;
   color: var(--color-white);
   text-decoration: none;
@@ -296,10 +292,10 @@ footer.site-footer {
 
 .site-footer__nav h3, 
 .site-footer__contacts h3 {
-  font-size: 1rem; /* Уменьшили заголовки */
+  font-size: 1rem;
   text-transform: uppercase;
   margin-top: 0;
-  margin-bottom: var(--space-sm); /* Уменьшили отступ под заголовком */
+  margin-bottom: var(--space-sm);
   color: var(--color-white);
   font-weight: bold;
 }
@@ -310,14 +306,14 @@ footer.site-footer {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-xs); /* Уменьшили расстояние между ссылками */
+  gap: var(--space-xs);
 }
 
 .site-footer__list a {
   color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
   transition: color 0.2s ease;
-  font-size: 14px; /* Сделали шрифт чуть меньше */
+  font-size: 14px;
 }
 
 .site-footer__list a:hover {
@@ -336,7 +332,7 @@ footer.site-footer {
   display: flex;
   align-items: flex-start;
   gap: var(--space-sm);
-  margin-bottom: var(--space-sm); /* Уменьшили отступ между блоками контактов */
+  margin-bottom: var(--space-sm);
 }
 
 .contact-item svg {
@@ -347,7 +343,7 @@ footer.site-footer {
 
 .contact-item strong {
   display: block;
-  font-size: 13px; /* Уменьшили шрифт */
+  font-size: 13px;
   margin-bottom: 2px;
   color: var(--color-white);
 }
@@ -355,7 +351,7 @@ footer.site-footer {
 .contact-item p, 
 .contact-item a {
   margin: 0;
-  font-size: 13px; /* Уменьшили шрифт */
+  font-size: 13px;
   color: rgba(255, 255, 255, 0.7);
   text-decoration: none;
 }
@@ -368,7 +364,7 @@ footer.site-footer {
 .site-footer__bottom {
   max-width: var(--container-width);
   margin: 0 auto;
-  padding-top: var(--space-sm); /* Уменьшили отступ над копирайтом */
+  padding-top: var(--space-sm);
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   text-align: center;
   font-size: 0.8rem;
@@ -376,27 +372,6 @@ footer.site-footer {
   letter-spacing: 1px;
 }
 
-/* Адаптивность футера для мобильных */
-@media (max-width: 768px) {
-  .site-footer__inner {
-    flex-direction: column;
-    text-align: center;
-  }
-  .site-footer__brand,
-  .site-footer__contacts {
-    max-width: 100%;
-    align-items: center;
-  }
-  .site-footer__list {
-    align-items: center;
-  }
-  .contact-item {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: var(--space-xs);
-  }
-}
 
 /* ===============================
    4. Компоненты страницы
@@ -1346,17 +1321,6 @@ footer.site-footer {
   padding-top: var(--space-md);
 }
 
-@media (max-width: 600px) {
-  .product-dialog__body {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-  .product-dialog__actions {
-    justify-content: center;
-  }
-}
-
 /* =========================================
    АНИМАЦИИ И СКРОЛЛИНГ
    ========================================= */
@@ -1421,13 +1385,15 @@ footer.site-footer {
 
 .contact-list strong {
   display: inline-block;
-  width: 130px; /* Немного уменьшили, чтобы значения были ближе */
+  width: 130px;
   color: var(--color-text);
 }
 
 .faq {
-  max-width: 100%; /* FAQ теперь на всю ширину */
+  max-width: 100%;
 }
+
+
 /* =========================================
    МОБИЛЬНАЯ ВЕРСИЯ (АДАПТИВНОСТЬ)
    ========================================= */
@@ -1435,90 +1401,62 @@ footer.site-footer {
 @media (max-width: 768px) {
   /* --- ШАПКА --- */
   .site-header__inner {
-    flex-direction: column; /* Выстраиваем лого, меню и иконки друг под другом */
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
     padding: var(--space-md);
     gap: var(--space-sm);
   }
 
+  /* Логотип слева */
   .site-header__logo {
-    margin-bottom: var(--space-xs);
+    order: 1;
+    margin-bottom: 0;
   }
 
-  .site-nav {
+  /* Иконки избранного и профиля справа */
+  .site-header__actions {
+    order: 2;
+    margin-top: 0;
+    gap: var(--space-sm);
+  }
+
+  /* Поиск (если есть) растягиваем на всю ширину */
+  .site-search {
+    order: 3;
     width: 100%;
-    justify-content: center;
+    max-width: none;
+    margin: var(--space-xs) 0;
+  }
+
+  /* Навигация встает на новую строку под логотипом */
+  .site-nav {
+    order: 4;
+    width: 100%;
+    justify-content: flex-start;
+    margin-top: var(--space-sm);
   }
 
   .site-nav__list {
-    flex-wrap: wrap; /* Позволяем пунктам меню переноситься на новую строку */
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-xs);
+    gap: var(--space-sm);
   }
 
   .site-nav__link {
     padding: var(--space-xs) var(--space-sm);
-    font-size: 14px; /* Уменьшаем шрифт меню */
-  }
-
-  .site-header__actions {
-    gap: var(--space-md);
-    margin-top: var(--space-xs);
-  }
-
-  .site-header__action svg {
-    width: 24px;
-    height: 24px;
-  }
-
-  /* --- ПОИСК (на страницах категорий) --- */
-  .site-search {
-    width: 100%;
-    max-width: none;
-    margin: var(--space-sm) 0;
-  }
-
-  /* --- ГЛАВНАЯ СТРАНИЦА --- */
-  .hero {
-    padding: var(--space-md);
-    margin: var(--space-md) auto;
-  }
-
-  .hero h1 {
-    font-size: 1.5rem;
-  }
-
-  .hero__actions {
-    flex-direction: column; /* Кнопки встают друг под другом */
-    gap: var(--space-sm);
-  }
-
-  .hero__actions .button {
-    width: 100%;
-    text-align: center;
-  }
-
-  /* --- СЕТКА ТОВАРОВ --- */
-  .products-grid {
-    grid-template-columns: 1fr; /* 1 колонка на мобильных */
-    gap: var(--space-md);
-  }
-
-  /* --- КАТАЛОГ (Фильтры и товары) --- */
-  .catalog-layout {
-    display: flex;
-    flex-direction: column; /* Фильтры встают над товарами */
-    gap: var(--space-md);
-  }
-
-  .catalog-filters {
-    position: static; /* Убираем прилипание фильтров при скролле */
-    max-height: none;
+    font-size: 13px;
   }
 
   /* --- ФУТЕР --- */
   .site-footer__inner {
     flex-direction: column;
     text-align: center;
+    gap: var(--space-md);
   }
 
   .site-footer__contacts {
@@ -1534,7 +1472,7 @@ footer.site-footer {
     align-items: center;
     text-align: center;
     gap: var(--space-xs);
-    margin-bottom: var(--space-md);
+    margin-bottom: var(--space-sm);
   }
 
   /* --- МОДАЛЬНЫЕ ОКНА --- */
@@ -1561,7 +1499,19 @@ footer.site-footer {
 
   /* --- ВИДЖЕТ ЧАТА --- */
   .chat-widget__panel {
-    width: calc(100vw - 48px); /* Панель чата почти на всю ширину экрана */
+    width: calc(100vw - 48px);
     max-width: 320px;
+  }
+  
+  /* --- КАТАЛОГ (Фильтры и товары) --- */
+  .catalog-layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .catalog-filters {
+    position: static;
+    max-height: none;
   }
 }
