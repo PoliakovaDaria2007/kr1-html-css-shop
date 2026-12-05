@@ -1521,3 +1521,43 @@ footer.site-footer {
     max-height: none;
   }
 }
+
+/* =========================================
+   ДОСТУПНОСТЬ (ACCESSIBILITY)
+   ========================================= */
+
+/* Ссылка "Перейти к основному содержанию" (видна только при Tab) */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  background: var(--color-secondary);
+  color: var(--color-white);
+  padding: 12px 24px;
+  z-index: 10000;
+  transition: top 0.2s ease;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 0 0 var(--radius-sm) 0;
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
+/* Четкая видимая обводка для всех интерактивных элементов (навигация с клавиатуры) */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+details:focus-visible {
+  outline: 3px solid var(--color-secondary) !important;
+  outline-offset: 2px !important;
+}
+
+/* Убираем стандартную рамку, если она не нужна */
+a:focus:not(:focus-visible),
+button:focus:not(:focus-visible) {
+  outline: none;
+}

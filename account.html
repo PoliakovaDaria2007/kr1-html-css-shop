@@ -8,12 +8,15 @@
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
-<body>
+<body class="inner-page">
+
+    <!-- Ссылка для пропуска навигации -->
+    <a href="#main-content" class="skip-link">Перейти к основному содержанию</a>
 
     <header class="site-header">
         <div class="site-header__inner">
-            <a class="site-header__logo" href="index.html">
-                <img src="images/logo.jpg" alt="Логотип Леонардо" width="24" height="24" style="vertical-align: middle; margin-right: 8px;">
+            <a class="site-header__logo" href="index.html" aria-label="Леонардо - на главную">
+                <img src="images/logo.jpg" alt="" width="24" height="24" style="vertical-align: middle; margin-right: 8px;">
                 Леонардо
             </a>
 
@@ -23,19 +26,18 @@
                     <li class="site-nav__item"><a class="site-nav__link" href="catalog.html">Каталог</a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="about_us.html">О нас</a></li>
                     <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-                    
                 </ul>
             </nav>
 
             <div class="site-header__actions">
-                <a class="site-header__action" href="favorites.html" aria-label="Избранное" title="Избранное">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <a class="site-header__action" href="favorites.html" aria-label="Перейти в избранное" title="Избранное">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M12 21C12 21 4 13.5 4 8.5C4 5.42 6.42 3 9.5 3C11.24 3 12.91 3.81 14 5.08C15.09 3.81 16.76 3 18.5 3C21.58 3 24 5.42 24 8.5C24 13.5 16 21 16 21H12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
                     </svg>
                     <span class="site-header__action-count" id="favorites-count">0</span>
                 </a>
-                <a class="site-header__action" href="account.html" aria-label="Личный кабинет" title="Личный кабинет">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <a class="site-header__action" href="account.html" aria-label="Перейти в личный кабинет" title="Личный кабинет">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
                         <path d="M4 21C4 17.13 7.13 14 11 14H13C16.87 14 20 17.13 20 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
@@ -49,9 +51,9 @@
         <span class="breadcrumbs__current">Личный кабинет</span>
     </nav>
 
-    <main>
-        <section class="section">
-            <h2>Личный кабинет</h2>
+    <main id="main-content">
+        <section class="section" aria-labelledby="account-title">
+            <h2 id="account-title">Личный кабинет</h2>
             <p>Здесь будет информация о вашем профиле и заказах.</p>
 
             <div class="account-grid">
@@ -74,13 +76,13 @@
         </section>
     </main>
 
-       <footer class="site-footer" id="contacts">
+    <footer class="site-footer" id="contacts">
         <div class="site-footer__inner">
             
             <!-- Левая часть: Логотип и навигация -->
             <div class="site-footer__brand">
-                <a class="site-footer__logo" href="index.html">
-                    <img src="images/logo.jpg" alt="Логотип Леонардо" width="24" height="24" style="vertical-align: middle; margin-right: 8px;">
+                <a class="site-footer__logo" href="index.html" aria-label="Леонардо - на главную">
+                    <img src="images/logo.jpg" alt="" width="24" height="24" style="vertical-align: middle; margin-right: 8px;">
                     Леонардо
                 </a>
                 <div class="site-footer__nav">
@@ -99,7 +101,7 @@
                 <h3>Мы на связи</h3>
                 
                 <div class="contact-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
                     <div>
                         <strong>Адрес:</strong>
                         <p>г. Москва, ул. Учебная, д. 1</p>
@@ -107,7 +109,7 @@
                 </div>
 
                 <div class="contact-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                     <div>
                         <strong>Телефон:</strong>
                         <p><a href="tel:+79001234567">+7 (900) 123-45-67</a></p>
@@ -115,7 +117,7 @@
                 </div>
 
                 <div class="contact-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
                     <div>
                         <strong>Время работы:</strong>
                         <p>Пн–Пт, 09:00–18:00</p>
@@ -123,7 +125,7 @@
                 </div>
 
                 <div class="contact-item">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                     <div>
                         <strong>Почта:</strong>
                         <p><a href="mailto:info@shopproject.ru">info@shopproject.ru</a></p>
@@ -138,8 +140,8 @@
         </div>
     </footer>
 
-    <a href="#" class="btn-up" aria-label="Наверх">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <a href="#" class="btn-up" aria-label="Наверх" title="Вернуться наверх">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <path d="M7 14C7 15.1046 7.89543 16 9 16H15C16.1046 16 17 15.1046 17 14V10C17 8.89543 16.1046 8 15 8H9C7.89543 8 7 8.89543 7 10V14Z" stroke="currentColor" stroke-width="2"/>
             <path d="M12 2V8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
             <path d="M9 18L12 22L15 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -148,18 +150,18 @@
 
     <!-- Виджет чата -->
     <div class="chat-widget" id="chat-widget">
-        <button class="chat-widget__toggle" id="chat-toggle" aria-label="Открыть чат">💬</button>
+        <button class="chat-widget__toggle" id="chat-toggle" aria-label="Открыть чат с консультантом">💬</button>
         <div class="chat-widget__panel" id="chat-panel" hidden>
             <div class="chat-widget__header">
                 <strong>Чат с консультантом</strong>
                 <button class="chat-widget__close" id="chat-close" aria-label="Закрыть чат">×</button>
             </div>
-            <div class="chat-widget__messages" id="chat-messages">
+            <div class="chat-widget__messages" id="chat-messages" aria-live="polite">
                 <p class="chat-widget__message chat-widget__message--bot">Здравствуйте! Чем могу помочь?</p>
             </div>
             <form class="chat-widget__form" id="chat-form">
                 <input class="chat-widget__input" id="chat-input" type="text" placeholder="Напишите сообщение..." aria-label="Сообщение">
-                <button class="chat-widget__send" type="submit" aria-label="Отправить">→</button>
+                <button class="chat-widget__send" type="submit" aria-label="Отправить сообщение">→</button>
             </form>
         </div>
     </div>

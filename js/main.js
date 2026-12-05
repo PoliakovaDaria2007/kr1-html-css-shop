@@ -25,9 +25,14 @@ if (productDialog) {
                 if (titleEl) titleEl.textContent = button.dataset.title || '';
                 if (priceEl) priceEl.textContent = button.dataset.price || '';
                 if (descEl) descEl.textContent = button.dataset.desc || '';
-                if (imgEl) imgEl.src = button.dataset.image || 'images/default.jpg';
                 if (catEl) catEl.textContent = button.dataset.category || '—';
                 if (stockEl) stockEl.textContent = button.dataset.stock || 'В наличии';
+
+                if (imgEl) {
+                    imgEl.src = button.dataset.image || 'images/default.jpg';
+                    // ДОСТУПНОСТЬ: Обновляем alt-текст для картинки в модалке
+                    imgEl.alt = button.dataset.title || 'Изображение товара';
+                }
 
                 currentProductTitle = button.dataset.title || '';
                 productDialog.showModal();
@@ -163,9 +168,13 @@ if (orderDialog && orderForm && successMessage) {
                 image: btn.dataset.image || ''
             });
             btn.classList.add('is-favorite');
+            btn.textContent = '♥'; // Меняем символ на закрашенное сердечко
+            btn.setAttribute('aria-pressed', 'true'); // ДОСТУПНОСТЬ
         } else {
             list.splice(index, 1);
             btn.classList.remove('is-favorite');
+            btn.textContent = '♡'; // Возвращаем пустое сердечко
+            btn.setAttribute('aria-pressed', 'false'); // ДОСТУПНОСТЬ
         }
 
         saveFavorites(list);
@@ -175,6 +184,8 @@ if (orderDialog && orderForm && successMessage) {
         const list = getFavorites();
         if (list.some(item => item.title === btn.dataset.favorite)) {
             btn.classList.add('is-favorite');
+            btn.textContent = '♥';
+            btn.setAttribute('aria-pressed', 'true'); // ДОСТУПНОСТЬ
         }
     });
 
@@ -182,7 +193,7 @@ if (orderDialog && orderForm && successMessage) {
 })();
 
 // ==========================================================
-// 4. ВИДЖЕТ ЧАТА (без дублей)
+// 4. ВИДЖЕТ ЧАТА
 // ==========================================================
 
 (function () {
@@ -311,8 +322,9 @@ if (orderDialog && orderForm && successMessage) {
 
     render();
 })();
+
 // ==========================================================
-// 6. АНИМАЦИЯ ПРИ ПРОКРУТКЕ (SCROLL REVEAL)
+// 7. АНИМАЦИЯ ПРИ ПРОКРУТКЕ (SCROLL REVEAL)
 // ==========================================================
 
 document.addEventListener('DOMContentLoaded', () => {
