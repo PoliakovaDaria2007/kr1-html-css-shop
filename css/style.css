@@ -1561,3 +1561,111 @@ a:focus:not(:focus-visible),
 button:focus:not(:focus-visible) {
   outline: none;
 }
+/* =========================================
+   ФУТЕР
+   ========================================= */
+
+/* Стиль для нового текста описания */
+.site-footer__desc {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 8px 0 16px 0;
+  max-width: 250px;
+  line-height: 1.4;
+}
+
+/* Внутренний контейнер футера (ПК) */
+.site-footer__inner {
+  max-width: var(--container-width);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-lg);
+}
+
+/* Левая колонка (лого + описание + навигация) */
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1;
+}
+
+/* Навигация на ПК — по центру */
+.site-footer__nav {
+  align-self: center; 
+  text-align: center;
+}
+
+.site-footer__nav ul {
+  align-items: center;
+}
+
+/* Правая колонка (контакты) */
+.site-footer__contacts {
+  display: flex;
+  flex-direction: column;
+  max-width: 350px;
+}
+
+
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ (внутри @media max-width: 768px)
+   ========================================= */
+@media (max-width: 768px) {
+  /* ... (ваши стили шапки) ... */
+
+  /* --- ФУТЕР --- */
+  .site-footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+    gap: var(--space-md);
+  }
+
+  .site-footer__brand {
+    flex: 1;
+    align-items: flex-start;
+  }
+
+  .site-footer__desc {
+    display: none; /* Скрываем описание на телефоне */
+  }
+
+  /* Навигация на телефоне — слева */
+  .site-footer__nav {
+    align-self: flex-start;
+    text-align: left;
+    margin-top: var(--space-sm);
+  }
+  
+  .site-footer__nav h3 {
+    text-align: left;
+  }
+
+  .site-footer__nav ul {
+    align-items: flex-start;
+  }
+
+  /* Контакты на телефоне — справа */
+  .site-footer__contacts {
+    flex: 1;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .site-footer__contacts h3 {
+    text-align: right;
+  }
+
+  .contact-item {
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    gap: 4px;
+    margin-bottom: var(--space-md);
+  }
+}
