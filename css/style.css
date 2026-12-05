@@ -1428,3 +1428,140 @@ footer.site-footer {
 .faq {
   max-width: 100%; /* FAQ теперь на всю ширину */
 }
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ (АДАПТИВНОСТЬ)
+   ========================================= */
+
+@media (max-width: 768px) {
+  /* --- ШАПКА --- */
+  .site-header__inner {
+    flex-direction: column; /* Выстраиваем лого, меню и иконки друг под другом */
+    padding: var(--space-md);
+    gap: var(--space-sm);
+  }
+
+  .site-header__logo {
+    margin-bottom: var(--space-xs);
+  }
+
+  .site-nav {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .site-nav__list {
+    flex-wrap: wrap; /* Позволяем пунктам меню переноситься на новую строку */
+    justify-content: center;
+    gap: var(--space-xs);
+  }
+
+  .site-nav__link {
+    padding: var(--space-xs) var(--space-sm);
+    font-size: 14px; /* Уменьшаем шрифт меню */
+  }
+
+  .site-header__actions {
+    gap: var(--space-md);
+    margin-top: var(--space-xs);
+  }
+
+  .site-header__action svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* --- ПОИСК (на страницах категорий) --- */
+  .site-search {
+    width: 100%;
+    max-width: none;
+    margin: var(--space-sm) 0;
+  }
+
+  /* --- ГЛАВНАЯ СТРАНИЦА --- */
+  .hero {
+    padding: var(--space-md);
+    margin: var(--space-md) auto;
+  }
+
+  .hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .hero__actions {
+    flex-direction: column; /* Кнопки встают друг под другом */
+    gap: var(--space-sm);
+  }
+
+  .hero__actions .button {
+    width: 100%;
+    text-align: center;
+  }
+
+  /* --- СЕТКА ТОВАРОВ --- */
+  .products-grid {
+    grid-template-columns: 1fr; /* 1 колонка на мобильных */
+    gap: var(--space-md);
+  }
+
+  /* --- КАТАЛОГ (Фильтры и товары) --- */
+  .catalog-layout {
+    display: flex;
+    flex-direction: column; /* Фильтры встают над товарами */
+    gap: var(--space-md);
+  }
+
+  .catalog-filters {
+    position: static; /* Убираем прилипание фильтров при скролле */
+    max-height: none;
+  }
+
+  /* --- ФУТЕР --- */
+  .site-footer__inner {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .site-footer__contacts {
+    text-align: center;
+  }
+
+  .site-footer__list {
+    align-items: center;
+  }
+
+  .contact-item {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-md);
+  }
+
+  /* --- МОДАЛЬНЫЕ ОКНА --- */
+  .product-dialog__body {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .product-dialog__image {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+  }
+
+  .product-dialog__actions {
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  .product-dialog__actions .button {
+    width: 100%;
+  }
+
+  /* --- ВИДЖЕТ ЧАТА --- */
+  .chat-widget__panel {
+    width: calc(100vw - 48px); /* Панель чата почти на всю ширину экрана */
+    max-width: 320px;
+  }
+}
