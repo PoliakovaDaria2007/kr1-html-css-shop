@@ -1402,28 +1402,28 @@ footer.site-footer {
   /* --- ШАПКА --- */
   .site-header__inner {
     display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: space-between;
+    flex-wrap: wrap;       /* Позволяем элементам переноситься на новые строки */
     align-items: center;
+    justify-content: space-between;
     padding: var(--space-md);
     gap: var(--space-sm);
   }
 
-  /* Логотип слева */
+  /* 1. Логотип — всегда слева */
   .site-header__logo {
     order: 1;
     margin-bottom: 0;
   }
 
-  /* Иконки избранного и профиля справа */
+  /* 2. Иконки — всегда справа */
   .site-header__actions {
     order: 2;
+    margin-left: auto;     /* ВОТ ЭТО свойство прижимает иконки к правому краю */
     margin-top: 0;
     gap: var(--space-sm);
   }
 
-  /* Поиск (если есть) растягиваем на всю ширину */
+  /* 3. Поиск (если есть) — на всю ширину под логотипом */
   .site-search {
     order: 3;
     width: 100%;
@@ -1431,12 +1431,12 @@ footer.site-footer {
     margin: var(--space-xs) 0;
   }
 
-  /* Навигация встает на новую строку под логотипом */
+  /* 4. Навигация — всегда на новой строке по центру */
   .site-nav {
     order: 4;
     width: 100%;
-    justify-content: flex-start;
-    margin-top: var(--space-sm);
+    justify-content: center;
+    margin-top: var(--space-xs);
   }
 
   .site-nav__list {
@@ -1451,7 +1451,7 @@ footer.site-footer {
     padding: var(--space-xs) var(--space-sm);
     font-size: 13px;
   }
-
+  
   /* --- ФУТЕР --- */
   .site-footer__inner {
     flex-direction: column;
