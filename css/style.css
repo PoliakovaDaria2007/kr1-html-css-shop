@@ -1548,3 +1548,124 @@ button:focus:not(:focus-visible) {
     min-height: 300px;
   }
 }
+.cart-items { display: grid; gap: 12px; margin: 16px 0; }
+.cart-item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto auto auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+}
+.cart-item__img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; }
+.cart-item__title { margin: 0 0 4px; font-size: 1rem; }
+.cart-item__price { margin: 0; color: #666; }
+.cart-item__qty { display: inline-flex; align-items: center; gap: 6px; }
+.cart-item__qty button { width: 28px; height: 28px; border: 1px solid #ccc; background: #f7f7f7; border-radius: 6px; cursor: pointer; }
+.cart-item__sum { margin: 0; font-weight: 600; white-space: nowrap; }
+.cart-item__remove { border: 0; background: transparent; font-size: 1.2rem; cursor: pointer; color: #999; }
+.cart-summary { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.cart-summary__actions { display: flex; gap: 8px; }
+.cart-empty { margin: 16px 0; color: #555; }
+/* ===== Личный кабинет ===== */
+.account-layout {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 24px;
+  margin-top: 16px;
+}
+@media (max-width: 800px) {
+  .account-layout { grid-template-columns: 1fr; }
+}
+
+.account-sidebar {
+  background: #fafafa;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 16px;
+}
+.account-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 12px;
+}
+.account-user__avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: #0a66c2;
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600; font-size: 1.2rem;
+}
+.account-user__name { margin: 0; font-weight: 600; }
+.account-user__email { margin: 2px 0 0; font-size: 0.85rem; color: #666; }
+
+.account-nav { display: grid; gap: 4px; }
+.account-nav__link {
+  text-align: left;
+  padding: 10px 12px;
+  border: 0;
+  background: transparent;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+  color: #333;
+}
+.account-nav__link:hover { background: #f0f0f0; }
+.account-nav__link.is-active { background: #0a66c2; color: #fff; }
+
+.account-content {
+  background: #fff;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  padding: 20px;
+  min-height: 280px;
+}
+.account-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.account-panel__head h3 { margin: 0; }
+
+.account-info { margin: 0; display: grid; gap: 10px; }
+.account-info__row { display: grid; grid-template-columns: 160px 1fr; gap: 12px; }
+.account-info__row dt { color: #666; }
+.account-info__row dd { margin: 0; }
+
+.account-table-wrap { overflow-x: auto; }
+.account-table { width: 100%; border-collapse: collapse; }
+.account-table th, .account-table td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid #eee;
+}
+.account-table th { color: #666; font-weight: 600; }
+.status { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.85rem; }
+.status--done { background: #e6f4ea; color: #1e7e34; }
+.status--progress { background: #fff4e5; color: #b26a00; }
+
+.account-hint { color: #666; font-size: 0.9rem; margin-top: 12px; }
+.account-empty { color: #666; }
+
+.account-list { display: grid; gap: 10px; }
+.account-list__item {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+}
+.account-list__title { margin: 0; font-weight: 600; }
+.account-list__meta { margin: 2px 0 0; color: #666; font-size: 0.9rem; }
+
+.account-settings { display: grid; gap: 12px; }
+.account-settings__row { display: flex; align-items: center; gap: 8px; }
+.account-settings__actions { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.account-settings__status { color: #1e7e34; font-size: 0.9rem; }

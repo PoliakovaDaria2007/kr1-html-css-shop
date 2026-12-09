@@ -1,6 +1,6 @@
 /**
  * ShopProject JS — полный комплект для стиля «Леонардо»
- * Включает: аккордеон, модальные окна, избранное, поиск, чат, анимации
+ * Включает: аккордеон, модальные окна, избранное, поиск, чат, анимации, корзину
  */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -15,7 +15,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const item = header.closest('.accordion__item');
         const isOpen = item.classList.contains('open');
 
-        // Закрываем все элементы аккордеона в этом контейнере
         accordion.querySelectorAll('.accordion__item').forEach(el => {
           el.classList.remove('open');
           el.querySelector('.accordion__content').style.maxHeight = null;
@@ -23,7 +22,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         if (!isOpen) {
-          // Открываем текущий
           item.classList.add('open');
           const content = item.querySelector('.accordion__content');
           content.style.maxHeight = content.scrollHeight + 'px';
@@ -43,6 +41,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const openOrderFromProductBtn = document.getElementById('open-order-from-product');
     const actionButtons = document.querySelectorAll('.product-card__button');
     let currentProductTitle = '';
+    let currentProductData = null; // ДОБАВЛЕНО: данные открытого товара
 
     actionButtons.forEach(button => {
       button.addEventListener('click', () => {
@@ -68,9 +67,16 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
           currentProductTitle = button.dataset.title || '';
+          // ДОБАВЛЕНО: сохраняем данные товара для кнопки «В корзину» в диалоге
+          currentProductData = {
+            id: button.dataset.id || ('product-' + currentProductTitle.replace(/\s+/g, '-').toLowerCase()),
+            name: button.dataset.title || '',
+            price: Number(button.dataset.price || 0),
+            image: button.dataset.image || ''
+          };
+
           productDialog.showModal();
 
-          // Фокус на модалке для доступности
           setTimeout(() => {
             const firstFocusable = productDialog.querySelector('button, input, [tabindex]:not([tabindex="-1"])');
             if (firstFocusable) firstFocusable.focus();
@@ -79,19 +85,16 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Закрытие по кнопке
     if (closeProductBtn) {
       closeProductBtn.addEventListener('click', () => productDialog.close());
     }
 
-    // Закрытие по клику на фон
     productDialog.addEventListener('click', (event) => {
       if (event.target === productDialog) {
         productDialog.close();
       }
     });
 
-    // Закрытие по Esc
     productDialog.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -99,7 +102,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // Переход к форме заказа
     if (openOrderFromProductBtn) {
       openOrderFromProductBtn.addEventListener('click', () => {
         productDialog.close();
@@ -110,6 +112,17 @@ document.addEventListener('DOMContentLoaded', () => {
           selectedProductInput.value = currentProductTitle;
           orderDialogEl.showModal();
         }
+      });
+    }
+
+    // ДОБАВЛЕНО: кнопка «В корзину» в диалоге товара
+    const addToCartDialogBtn = document.getElementById('add-to-cart-dialog');
+    if (addToCartDialogBtn) {
+      addToCartDialogBtn.addEventListener('click', () => {
+        if (!currentProductData) return;
+        addToCart(currentProductData);
+        addToCartDialogBtn.textContent = 'Добавлено ✓';
+        setTimeout(() => { addToCartDialogBtn.textContent = 'В корзину'; }, 1200);
       });
     }
   }
@@ -126,7 +139,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeDialogButton = document.getElementById('close-order-dialog');
     const selectedProductInput = document.getElementById('selected-product');
 
-    // Открытие формы заказа
     orderButtons.forEach(button => {
       button.addEventListener('click', () => {
         if (selectedProductInput) {
@@ -134,7 +146,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         orderDialog.showModal();
 
-        // Фокус на поле имени для удобства
         setTimeout(() => {
           const firstInput = orderDialog.querySelector('input[type="text"], input[type="tel"], textarea');
           if (firstInput) firstInput.focus();
@@ -142,12 +153,10 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
 
-    // Закрытие формы заказа
     if (closeDialogButton) {
       closeDialogButton.addEventListener('click', () => orderDialog.close());
     }
 
-    // Отправка формы
     orderForm.addEventListener('submit', (event) => {
       event.preventDefault();
 
@@ -166,14 +175,12 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 2000);
     });
 
-    // Закрытие по клику на фон
     orderDialog.addEventListener('click', (event) => {
       if (event.target === orderDialog) {
         orderDialog.close();
       }
     });
 
-    // Закрытие по Esc
     orderDialog.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         e.preventDefault();
@@ -181,7 +188,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
 
-    // При закрытии формы скрываем сообщение
     orderDialog.addEventListener('close', () => {
       successMessage.hidden = true;
     });
@@ -240,7 +246,6 @@ document.addEventListener('DOMContentLoaded', () => {
       saveFavorites(list);
     });
 
-    // Инициализация состояния кнопок «Избранное»
     document.querySelectorAll('[data-favorite]').forEach(btn => {
       const list = getFavorites();
       if (list.some(item => item.title === btn.dataset.favorite)) {
@@ -295,7 +300,6 @@ document.addEventListener('DOMContentLoaded', () => {
       input.value = '';
       messages.scrollTop = messages.scrollHeight;
 
-      // Имитация ответа бота
       setTimeout(() => {
         const botMsg = document.createElement('p');
         botMsg.className = 'chat-widget__message chat-widget__message--bot';
@@ -323,7 +327,6 @@ document.addEventListener('DOMContentLoaded', () => {
         const title = card.querySelector('.product-card__title')?.textContent.toLowerCase() || '';
         card.style.display = title.includes(q) ? '' : 'none';
       });
-      // Если поиск пустой — показываем все карточки
       if (!q) {
         cards.forEach(c => c.style.display = '');
       }
@@ -405,7 +408,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function checkReveal() {
     const windowHeight = window.innerHeight;
-    const elementVisible = 150; // Чуть больше, чтобы не мелькали
+    const elementVisible = 150;
 
     reveals.forEach(element => {
       const elementTop = element.getBoundingClientRect().top;
@@ -418,5 +421,317 @@ document.addEventListener('DOMContentLoaded', () => {
   reveals.forEach(el => el.classList.add('reveal'));
 
   window.addEventListener('scroll', checkReveal);
-  checkReveal(); // Проверка сразу при загрузке
+  checkReveal();
+
+  // ==========================================================
+  // 9. КОРЗИНА — ОБЩИЕ ФУНКЦИИ (ДОБАВЛЕНО)
+  // ==========================================================
+  const CART_KEY = 'cart';
+
+  function getCart() {
+    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
+    catch { return []; }
+  }
+
+  function saveCart(cart) {
+    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    const countEl = document.getElementById('cart-count');
+    if (!countEl) return;
+    const total = getCart().reduce((s, i) => s + (i.qty || 1), 0);
+    countEl.textContent = String(total);
+  }
+
+  function addToCart(product) {
+    const cart = getCart();
+    const existing = cart.find(item => item.id === product.id);
+    if (existing) {
+      existing.qty = (existing.qty || 1) + 1;
+    } else {
+      cart.push({ ...product, qty: 1 });
+    }
+    saveCart(cart);
+  }
+
+  // Обновить счётчик корзины при загрузке на любой странице
+  updateCartCount();
+
+  // Клики по кнопкам «В корзину» в карточках каталога
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.add-to-cart');
+    if (!btn) return;
+    const product = {
+      id: btn.dataset.id || '',
+      name: btn.dataset.name || 'Товар',
+      price: Number(btn.dataset.price || 0),
+      image: btn.dataset.image || ''
+    };
+    addToCart(product);
+    const originalText = btn.textContent;
+    btn.textContent = 'Добавлено ✓';
+    setTimeout(() => { btn.textContent = originalText; }, 1200);
+  });
+
+  // ==========================================================
+  // 10. КОРЗИНА — СТРАНИЦА cart.html (ваш блок, без изменений)
+  // ==========================================================
+  (function initCartPage() {
+    const itemsEl = document.getElementById('cart-items');
+    if (!itemsEl) return; // не страница корзины
+
+    const emptyEl = document.getElementById('cart-empty');
+    const summaryEl = document.getElementById('cart-summary');
+    const totalEl = document.getElementById('cart-total');
+    const checkoutForm = document.getElementById('checkout-form');
+    const successEl = document.getElementById('cart-success');
+
+    function renderCart() {
+      const cart = getCart();
+      itemsEl.innerHTML = '';
+
+      if (!cart.length) {
+        emptyEl.hidden = false;
+        summaryEl.hidden = true;
+        checkoutForm.hidden = true;
+        return;
+      }
+
+      emptyEl.hidden = true;
+      summaryEl.hidden = false;
+
+      cart.forEach((item) => {
+        const row = document.createElement('article');
+        row.className = 'cart-item';
+        row.innerHTML = `
+          <img class="cart-item__img" src="${item.image || ''}" alt="">
+          <div class="cart-item__info">
+            <h3 class="cart-item__title">${item.name}</h3>
+            <p class="cart-item__price">${item.price} руб.</p>
+          </div>
+          <div class="cart-item__qty">
+            <button type="button" data-act="dec" data-id="${item.id}" aria-label="Уменьшить количество">−</button>
+            <span>${item.qty || 1}</span>
+            <button type="button" data-act="inc" data-id="${item.id}" aria-label="Увеличить количество">+</button>
+          </div>
+          <p class="cart-item__sum">${item.price * (item.qty || 1)} руб.</p>
+          <button type="button" class="cart-item__remove" data-act="remove" data-id="${item.id}" aria-label="Удалить товар">×</button>
+        `;
+        itemsEl.appendChild(row);
+      });
+
+      const total = cart.reduce((s, i) => s + i.price * (i.qty || 1), 0);
+      totalEl.textContent = String(total);
+    }
+
+    itemsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const act = btn.dataset.act;
+      const cart = getCart();
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+
+      if (act === 'inc') item.qty = (item.qty || 1) + 1;
+      if (act === 'dec') item.qty = Math.max(1, (item.qty || 1) - 1);
+      if (act === 'remove') {
+        const idx = cart.indexOf(item);
+        cart.splice(idx, 1);
+      }
+
+      saveCart(cart);
+      renderCart();
+    });
+
+    document.getElementById('clear-cart')?.addEventListener('click', () => {
+      saveCart([]);
+      renderCart();
+    });
+
+    document.getElementById('checkout')?.addEventListener('click', () => {
+      checkoutForm.hidden = false;
+      checkoutForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    document.getElementById('cancel-checkout')?.addEventListener('click', () => {
+      checkoutForm.hidden = true;
+    });
+
+    checkoutForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!checkoutForm.checkValidity()) {
+        checkoutForm.reportValidity();
+        return;
+      }
+      saveCart([]);
+      renderCart();
+      checkoutForm.hidden = true;
+      successEl.hidden = false;
+      checkoutForm.reset();
+    });
+
+    renderCart();
+  })();
 });
+// ==========================================================
+// 11. ЛИЧНЫЙ КАБИНЕТ (account.html) — ДОБАВЛЕНО
+// ==========================================================
+(function initAccountPage() {
+  const layout = document.querySelector('.account-layout');
+  if (!layout) return;
+
+  // ----- Переключение вкладок -----
+  const navLinks = document.querySelectorAll('.account-nav__link');
+  const panels = document.querySelectorAll('.account-panel');
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      const tab = link.dataset.tab;
+      navLinks.forEach(l => {
+        l.classList.toggle('is-active', l === link);
+        l.setAttribute('aria-selected', l === link ? 'true' : 'false');
+      });
+      panels.forEach(p => {
+        const isActive = p.id === 'panel-' + tab;
+        p.classList.toggle('is-active', isActive);
+        p.hidden = !isActive;
+      });
+    });
+  });
+
+  // ----- Профиль: модалка редактирования -----
+  const profileDialog = document.getElementById('edit-profile-dialog');
+  const editBtn = document.getElementById('edit-profile-btn');
+  const editForm = document.getElementById('edit-profile-form');
+  const cancelEdit = document.getElementById('cancel-edit-profile');
+
+  const nameEl = document.getElementById('profile-name');
+  const emailEl = document.getElementById('profile-email');
+  const phoneEl = document.getElementById('profile-phone');
+  const userNameEl = document.getElementById('account-user-name');
+  const userEmailEl = document.getElementById('account-user-email');
+
+  const PROFILE_KEY = 'leonardo_profile';
+  let profile = { name: 'Полякова Дарья', email: 'dashasun2007@mail.ru', phone: '+7 (900) 123-45-67' };
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROFILE_KEY));
+    if (saved) profile = { ...profile, ...saved };
+  } catch {}
+
+  function renderProfile() {
+    if (nameEl) nameEl.textContent = profile.name;
+    if (emailEl) emailEl.textContent = profile.email;
+    if (phoneEl) phoneEl.textContent = profile.phone;
+    if (userNameEl) userNameEl.textContent = profile.name;
+    if (userEmailEl) userEmailEl.textContent = profile.email;
+  }
+  renderProfile();
+
+  if (editBtn && profileDialog && editForm) {
+    editBtn.addEventListener('click', () => {
+      document.getElementById('edit-name').value = profile.name;
+      document.getElementById('edit-email').value = profile.email;
+      document.getElementById('edit-phone').value = profile.phone;
+      profileDialog.showModal();
+    });
+
+    cancelEdit?.addEventListener('click', () => profileDialog.close());
+
+    editForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      profile.name = document.getElementById('edit-name').value.trim();
+      profile.email = document.getElementById('edit-email').value.trim();
+      profile.phone = document.getElementById('edit-phone').value.trim();
+      localStorage.setItem(PROFILE_KEY, JSON.stringify(profile));
+      renderProfile();
+      profileDialog.close();
+    });
+  }
+
+  // ----- Избранное в кабинете -----
+  const favList = document.getElementById('account-favorites-list');
+  const favEmpty = document.getElementById('account-favorites-empty');
+  if (favList) {
+    let favorites = [];
+    try { favorites = JSON.parse(localStorage.getItem('leonardo_favorites')) || []; } catch {}
+    if (!favorites.length) {
+      if (favEmpty) favEmpty.hidden = false;
+    } else {
+      if (favEmpty) favEmpty.hidden = true;
+      favorites.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'account-list__item';
+        row.innerHTML = `
+          <div class="account-list__info">
+            <p class="account-list__title">${item.title}</p>
+            <p class="account-list__meta">${item.price} руб.</p>
+          </div>
+          <a class="button button--secondary" href="favorites.html">Открыть</a>
+        `;
+        favList.appendChild(row);
+      });
+    }
+  }
+
+  // ----- Корзина в кабинете -----
+  const cartList = document.getElementById('account-cart-list');
+  const cartEmpty = document.getElementById('account-cart-empty');
+  if (cartList) {
+    let cart = [];
+    try { cart = JSON.parse(localStorage.getItem('cart')) || []; } catch {}
+    if (!cart.length) {
+      if (cartEmpty) cartEmpty.hidden = false;
+    } else {
+      if (cartEmpty) cartEmpty.hidden = true;
+      cart.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'account-list__item';
+        row.innerHTML = `
+          <div class="account-list__info">
+            <p class="account-list__title">${item.name}</p>
+            <p class="account-list__meta">${item.price} руб. × ${item.qty || 1}</p>
+          </div>
+        `;
+        cartList.appendChild(row);
+      });
+    }
+  }
+
+  // ----- Настройки -----
+  const settingsForm = document.getElementById('account-settings-form');
+  const settingsStatus = document.getElementById('settings-status');
+  const SETTINGS_KEY = 'leonardo_settings';
+
+  if (settingsForm) {
+    let settings = { email: true, sms: false, news: false };
+    try {
+      const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+      if (saved) settings = { ...settings, ...saved };
+    } catch {}
+
+    const emailCb = document.getElementById('setting-email');
+    const smsCb = document.getElementById('setting-sms');
+    const newsCb = document.getElementById('setting-news');
+    if (emailCb) emailCb.checked = !!settings.email;
+    if (smsCb) smsCb.checked = !!settings.sms;
+    if (newsCb) newsCb.checked = !!settings.news;
+
+    settingsForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      settings = {
+        email: emailCb?.checked || false,
+        sms: smsCb?.checked || false,
+        news: newsCb?.checked || false
+      };
+      localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+      if (settingsStatus) {
+        settingsStatus.hidden = false;
+        setTimeout(() => { settingsStatus.hidden = true; }, 2000);
+      }
+    });
+  }
+})();
