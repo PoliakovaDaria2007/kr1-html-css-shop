@@ -3,8 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Основные SEO-теги -->
     <title>Шитьё — Леонардо</title>
-    <meta name="description" content="Товары для шитья: ткани, нитки, иглы и фурнитура.">
+    <meta name="description" content="Товары для шитья: ткани (хлопок, лён), нитки, ножницы, сантиметровая лента, булавки, фурнитура. Купить с доставкой по России.">
+    
+    <!-- Open Graph (для Telegram, ВКонтакте) -->
+    <meta property="og:title" content="Шитьё — Леонардо">
+    <meta property="og:description" content="Ткани, нитки, ножницы, фурнитура. Всё для шитья.">
+    <meta property="og:image" content="https://poliakovadaria2007.github.io/kr1-html-css-shop/images/logo.jpg">
+    
+    <!-- Стили и скрипты -->
     <link rel="stylesheet" href="css/style.css">
     <script src="js/main.js" defer></script>
 </head>
@@ -94,18 +103,18 @@
                         <span class="product-card__badge" aria-hidden="true">Хит</span>
                         <img src="images/fabric-cotton.jpg" alt="Хлопковая ткань с принтом" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Ткань хлопок" 
+                                data-favorite="Ткань хлопок (100%, принт)" 
                                 data-price="550" 
                                 data-image="images/fabric-cotton.jpg" 
                                 aria-label="Добавить Ткань хлопок в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Ткань хлопок</h3>
-                        <p class="product-card__description">100% хлопок, 1 метр, принт.</p>
+                        <h3 class="product-card__title">Ткань хлопок (100%, принт)</h3>
+                        <p class="product-card__description">Натуральная хлопковая ткань. 1 метр, ширина 150 см, яркий принт.</p>
                         <p class="product-card__price">Цена: 550 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Ткань хлопок" 
+                                    data-title="Ткань хлопок (100%, принт)" 
                                     data-price="550" 
                                     data-category="Шитьё" 
                                     data-stock="В наличии"
@@ -114,7 +123,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Ткань хлопок">
+                                    data-action="order" 
+                                    data-title="Ткань хлопок (100%, принт)">
                                 Заказать
                             </button>
                         </div>
@@ -124,18 +134,18 @@
                     <article class="product-card">
                         <img src="images/threads-set.jpg" alt="Набор швейных ниток" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Нитки швейные" 
+                                data-favorite="Нитки швейные (24 катушки)" 
                                 data-price="300" 
                                 data-image="images/threads-set.jpg" 
                                 aria-label="Добавить Нитки швейные в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Нитки швейные</h3>
-                        <p class="product-card__description">Набор 24 катушки, полиэстер.</p>
+                        <h3 class="product-card__title">Нитки швейные (24 катушки)</h3>
+                        <p class="product-card__description">Полиэстер, 24 катушки разных цветов. Для ручного и машинного шитья.</p>
                         <p class="product-card__price">Цена: 300 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Нитки швейные" 
+                                    data-title="Нитки швейные (24 катушки)" 
                                     data-price="300" 
                                     data-category="Шитьё" 
                                     data-stock="В наличии"
@@ -144,7 +154,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Нитки швейные">
+                                    data-action="order" 
+                                    data-title="Нитки швейные (24 катушки)">
                                 Заказать
                             </button>
                         </div>
@@ -155,18 +166,18 @@
                         <span class="product-card__badge" aria-hidden="true">Скидка</span>
                         <img src="images/sewing-scissors.jpg" alt="Портновские ножницы из стали" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Ножницы портновские" 
+                                data-favorite="Ножницы портновские (25 см)" 
                                 data-price="650" 
                                 data-image="images/sewing-scissors.jpg" 
                                 aria-label="Добавить Ножницы портновские в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Ножницы портновские</h3>
-                        <p class="product-card__description">Длина 25 см, сталь.</p>
+                        <h3 class="product-card__title">Ножницы портновские (25 см)</h3>
+                        <p class="product-card__description">Профессиональные ножницы из нержавеющей стали. Длина 25 см.</p>
                         <p class="product-card__price">Цена: 650 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Ножницы портновские" 
+                                    data-title="Ножницы портновские (25 см)" 
                                     data-price="650" 
                                     data-category="Шитьё" 
                                     data-stock="Осталось мало"
@@ -175,7 +186,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Ножницы портновские">
+                                    data-action="order" 
+                                    data-title="Ножницы портновские (25 см)">
                                 Заказать
                             </button>
                         </div>
@@ -185,18 +197,18 @@
                     <article class="product-card">
                         <img src="images/measuring-tape.jpg" alt="Гибкая сантиметровая лента" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Сантиметровая лента" 
+                                data-favorite="Сантиметровая лента (150 см)" 
                                 data-price="100" 
                                 data-image="images/measuring-tape.jpg" 
                                 aria-label="Добавить Сантиметровая лента в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Сантиметровая лента</h3>
-                        <p class="product-card__description">150 см, с фиксатором.</p>
+                        <h3 class="product-card__title">Сантиметровая лента (150 см)</h3>
+                        <p class="product-card__description">Гибкая лента с фиксатором. 150 см, двусторонняя.</p>
                         <p class="product-card__price">Цена: 100 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Сантиметровая лента" 
+                                    data-title="Сантиметровая лента (150 см)" 
                                     data-price="100" 
                                     data-category="Шитьё" 
                                     data-stock="В наличии"
@@ -205,7 +217,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Сантиметровая лента">
+                                    data-action="order" 
+                                    data-title="Сантиметровая лента (150 см)">
                                 Заказать
                             </button>
                         </div>
@@ -215,18 +228,18 @@
                     <article class="product-card">
                         <img src="images/pins.jpg" alt="Набор портновских булавок" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Булавки портновские" 
+                                data-favorite="Булавки портновские (100 шт.)" 
                                 data-price="150" 
                                 data-image="images/pins.jpg" 
                                 aria-label="Добавить Булавки портновские в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Булавки портновские</h3>
-                        <p class="product-card__description">Набор 100 шт, с головками.</p>
+                        <h3 class="product-card__title">Булавки портновские (100 шт.)</h3>
+                        <p class="product-card__description">Булавки с яркими головками. 100 штук, в коробочке.</p>
                         <p class="product-card__price">Цена: 150 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Булавки портновские" 
+                                    data-title="Булавки портновские (100 шт.)" 
                                     data-price="150" 
                                     data-category="Шитьё" 
                                     data-stock="В наличии"
@@ -235,7 +248,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Булавки портновские">
+                                    data-action="order" 
+                                    data-title="Булавки портновские (100 шт.)">
                                 Заказать
                             </button>
                         </div>
@@ -246,18 +260,18 @@
                         <span class="product-card__badge" aria-hidden="true">Новинка</span>
                         <img src="images/zipper.jpg" alt="Потайная застежка-молния" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Молния потайная" 
+                                data-favorite="Молния потайная (20 см, черная)" 
                                 data-price="80" 
                                 data-image="images/zipper.jpg" 
                                 aria-label="Добавить Молния потайная в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Молния потайная</h3>
-                        <p class="product-card__description">Длина 20 см, черная.</p>
+                        <h3 class="product-card__title">Молния потайная (20 см, черная)</h3>
+                        <p class="product-card__description">Потайная молния 20 см. Черная, для юбок и платьев.</p>
                         <p class="product-card__price">Цена: 80 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Молния потайная" 
+                                    data-title="Молния потайная (20 см, черная)" 
                                     data-price="80" 
                                     data-category="Шитьё" 
                                     data-stock="В наличии"
@@ -266,7 +280,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Молния потайная">
+                                    data-action="order" 
+                                    data-title="Молния потайная (20 см, черная)">
                                 Заказать
                             </button>
                         </div>
@@ -276,18 +291,18 @@
                     <article class="product-card">
                         <img src="images/chalk.jpg" alt="Набор портновского мела" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Мел портновский" 
+                                data-favorite="Мел портновский (4 шт.)" 
                                 data-price="120" 
                                 data-image="images/chalk.jpg" 
                                 aria-label="Добавить Мел портновский в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Мел портновский</h3>
-                        <p class="product-card__description">Набор 4 шт, разных цветов.</p>
+                        <h3 class="product-card__title">Мел портновский (4 шт.)</h3>
+                        <p class="product-card__description">Набор мела 4 цветов. Легко наносится и удаляется.</p>
                         <p class="product-card__price"> Цена: 120 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Мел портновский" 
+                                    data-title="Мел портновский (4 шт.)" 
                                     data-price="120" 
                                     data-category="Шитьё" 
                                     data-stock="В наличии"
@@ -296,7 +311,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Мел портновский">
+                                    data-action="order" 
+                                    data-title="Мел портновский (4 шт.)">
                                 Заказать
                             </button>
                         </div>
@@ -307,18 +323,18 @@
                         <span class="product-card__badge" aria-hidden="true">Скидка</span>
                         <img src="images/fabric-linen.jpg" alt="Натуральная льняная ткань" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Ткань лен" 
+                                data-favorite="Ткань лен (100%, натуральный)" 
                                 data-price="750" 
                                 data-image="images/fabric-linen.jpg" 
                                 aria-label="Добавить Ткань лен в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Ткань лен</h3>
-                        <p class="product-card__description">100% лен, 1 метр, натуральный.</p>
+                        <h3 class="product-card__title">Ткань лен (100%, натуральный)</h3>
+                        <p class="product-card__description">Натуральная льняная ткань. 1 метр, ширина 140 см.</p>
                         <p class="product-card__price">Цена: 750 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Ткань лен" 
+                                    data-title="Ткань лен (100%, натуральный)" 
                                     data-price="750" 
                                     data-category="Шитьё" 
                                     data-stock="В наличии"
@@ -327,7 +343,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Ткань лен">
+                                    data-action="order" 
+                                    data-title="Ткань лен (100%, натуральный)">
                                 Заказать
                             </button>
                         </div>
@@ -337,18 +354,18 @@
                     <article class="product-card">
                         <img src="images/ripper.jpg" alt="Инструмент для распарывания швов" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Распарыватель" 
+                                data-favorite="Распарыватель (деревянная ручка)" 
                                 data-price="90" 
                                 data-image="images/ripper.jpg" 
                                 aria-label="Добавить Распарыватель в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Распарыватель</h3>
-                        <p class="product-card__description">С деревянной ручкой.</p>
+                        <h3 class="product-card__title">Распарыватель (деревянная ручка)</h3>
+                        <p class="product-card__description">Инструмент для распарывания швов. Острый крючок, деревянная ручка.</p>
                         <p class="product-card__price">Цена: 90 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Распарыватель" 
+                                    data-title="Распарыватель (деревянная ручка)" 
                                     data-price="90" 
                                     data-category="Шитьё" 
                                     data-stock="В наличии"
@@ -357,7 +374,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Распарыватель">
+                                    data-action="order" 
+                                    data-title="Распарыватель (деревянная ручка)">
                                 Заказать
                             </button>
                         </div>
@@ -367,18 +385,18 @@
                     <article class="product-card">
                         <img src="images/buttons.jpg" alt="Набор пуговиц разных размеров" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Пуговицы" 
+                                data-favorite="Пуговицы (набор 50 шт.)" 
                                 data-price="180" 
                                 data-image="images/buttons.jpg" 
                                 aria-label="Добавить Пуговицы в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Пуговицы</h3>
-                        <p class="product-card__description">Набор 50 шт, разных размеров.</p>
+                        <h3 class="product-card__title">Пуговицы (набор 50 шт.)</h3>
+                        <p class="product-card__description">Пуговицы разных размеров и оттенков. 50 штук, классический дизайн.</p>
                         <p class="product-card__price">Цена: 180 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Пуговицы" 
+                                    data-title="Пуговицы (набор 50 шт.)" 
                                     data-price="180" 
                                     data-category="Шитьё" 
                                     data-stock="В наличии"
@@ -387,7 +405,8 @@
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
-                                    data-action="order" data-title="Пуговицы">
+                                    data-action="order" 
+                                    data-title="Пуговицы (набор 50 шт.)">
                                 Заказать
                             </button>
                         </div>
@@ -396,73 +415,68 @@
             </section>
         </section>
     </main>
-<footer class="site-footer" id="contacts">
-    <div class="site-footer__inner">
-        
-        <!-- Левая часть: Только логотип и описание -->
-        <div class="site-footer__brand">
-            <a class="site-footer__logo" href="index.html" aria-label="Леонардо - на главную">
-                <img src="images/logo.jpg" alt="" width="24" height="24" style="vertical-align: middle; margin-right: 8px;">
-                Леонардо
-            </a>
-            <!-- НОВЫЙ БЛОК: Описание магазина -->
-            <p class="site-footer__desc">Интернет-магазин для рукоделия и творчества</p>
-        </div>
 
-        <!-- Центральная часть: Навигация -->
-        <div class="site-footer__nav">
-            <h3>Навигация</h3>
-            <ul class="site-footer__list">
-                <li><a href="index.html">Главная</a></li>
-                <li><a href="catalog.html">Каталог</a></li>
-                <li><a href="about_us.html">О нас</a></li>
-                <li><a href="contacts.html">Контакты</a></li>
-            </ul>
-        </div>
-
-        <!-- Правая часть: Контакты с иконками -->
-        <div class="site-footer__contacts">
-            <h3>Мы на связи</h3>
-            
-            <div class="contact-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-                <div>
-                    <strong>Адрес:</strong>
-                    <p>г. Москва, ул. Учебная, д. 1</p>
-                </div>
+    <footer class="site-footer" id="contacts">
+        <div class="site-footer__inner">
+            <div class="site-footer__brand">
+                <a class="site-footer__logo" href="index.html" aria-label="Леонардо - на главную">
+                    <img src="images/logo.jpg" alt="" width="24" height="24" style="vertical-align: middle; margin-right: 8px;">
+                    Леонардо
+                </a>
+                <p class="site-footer__desc">Интернет-магазин для рукоделия и творчества</p>
             </div>
 
-            <div class="contact-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
-                <div>
-                    <strong>Телефон:</strong>
-                    <p><a href="tel:+79001234567">+7 (900) 123-45-67</a></p>
-                </div>
+            <div class="site-footer__nav">
+                <h3>Навигация</h3>
+                <ul class="site-footer__list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="about_us.html">О нас</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                </ul>
             </div>
 
-            <div class="contact-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                <div>
-                    <strong>Время работы:</strong>
-                    <p>Пн–Пт, 09:00–18:00</p>
+            <div class="site-footer__contacts">
+                <h3>Мы на связи</h3>
+                
+                <div class="contact-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <div>
+                        <strong>Адрес:</strong>
+                        <p>г. Москва, ул. Учебная, д. 1</p>
+                    </div>
                 </div>
-            </div>
 
-            <div class="contact-item">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                <div>
-                    <strong>Почта:</strong>
-                    <p><a href="mailto:info@shopproject.ru">info@shopproject.ru</a></p>
+                <div class="contact-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                    <div>
+                        <strong>Телефон:</strong>
+                        <p><a href="tel:+79001234567">+7 (900) 123-45-67</a></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                    <div>
+                        <strong>Время работы:</strong>
+                        <p>Пн–Пт, 09:00–18:00</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                    <div>
+                        <strong>Почта:</strong>
+                        <p><a href="mailto:info@shopproject.ru">info@shopproject.ru</a></p>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
 
-    <!-- Нижняя часть: Копирайт -->
-    <div class="site-footer__bottom">
-        <p>&copy; 2026 Леонардо. Все права защищены.</p>
-    </div>
-</footer>
+        <div class="site-footer__bottom">
+            <p>&copy; 2026 Леонардо. Все права защищены.</p>
+        </div>
+    </footer>
 
     <a href="#" class="btn-up" aria-label="Наверх" title="Вернуться наверх">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
