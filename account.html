@@ -94,163 +94,27 @@
     <main id="main-content">
         <section class="section" aria-labelledby="account-title">
             <h2 id="account-title">Личный кабинет</h2>
+            <p>Здесь будет информация о вашем профиле и заказах.</p>
 
-            <div class="account-layout">
+            <div class="account-grid">
+                <article class="account-card">
+                    <h3>Профиль</h3>
+                    <p>Имя: Полякова Дарья</p>
+                    <p>E-mail: dashasun2007@mail.ru</p>
+                </article>
 
-                <!-- Сайдбар -->
-                <aside class="account-sidebar" aria-label="Разделы личного кабинета">
-                    <div class="account-user">
-                        <div class="account-user__avatar" aria-hidden="true">П</div>
-                        <div class="account-user__info">
-                            <p class="account-user__name" id="account-user-name">Полякова Дарья</p>
-                            <p class="account-user__email" id="account-user-email">dashasun2007@mail.ru</p>
-                        </div>
-                    </div>
+                <article class="account-card">
+                    <h3>Мои заказы</h3>
+                    <p>Пока нет оформленных заказов.</p>
+                </article>
 
-                    <nav class="account-nav" aria-label="Меню личного кабинета">
-                        <button class="account-nav__link is-active" type="button" data-tab="profile" aria-selected="true">Профиль</button>
-                        <button class="account-nav__link" type="button" data-tab="orders" aria-selected="false">Мои заказы</button>
-                        <button class="account-nav__link" type="button" data-tab="favorites" aria-selected="false">Избранное</button>
-                        <button class="account-nav__link" type="button" data-tab="cart" aria-selected="false">Корзина</button>
-                        <button class="account-nav__link" type="button" data-tab="settings" aria-selected="false">Настройки</button>
-                    </nav>
-                </aside>
-
-                <!-- Контент -->
-                <div class="account-content">
-
-                    <!-- Профиль -->
-                    <section class="account-panel is-active" id="panel-profile" aria-labelledby="panel-profile-title">
-                        <div class="account-panel__head">
-                            <h3 id="panel-profile-title">Профиль</h3>
-                            <button class="button button--secondary" type="button" id="edit-profile-btn">Редактировать</button>
-                        </div>
-                        <dl class="account-info">
-                            <div class="account-info__row">
-                                <dt>Имя</dt>
-                                <dd id="profile-name">Полякова Дарья</dd>
-                            </div>
-                            <div class="account-info__row">
-                                <dt>E-mail</dt>
-                                <dd id="profile-email">dashasun2007@mail.ru</dd>
-                            </div>
-                            <div class="account-info__row">
-                                <dt>Телефон</dt>
-                                <dd id="profile-phone">+7 (900) 123-45-67</dd>
-                            </div>
-                            <div class="account-info__row">
-                                <dt>Дата регистрации</dt>
-                                <dd>12 марта 2025</dd>
-                            </div>
-                        </dl>
-                    </section>
-
-                    <!-- Заказы -->
-                    <section class="account-panel" id="panel-orders" aria-labelledby="panel-orders-title" hidden>
-                        <div class="account-panel__head">
-                            <h3 id="panel-orders-title">Мои заказы</h3>
-                        </div>
-                        <div class="account-table-wrap">
-                            <table class="account-table">
-                                <thead>
-                                    <tr>
-                                        <th>№ заказа</th>
-                                        <th>Дата</th>
-                                        <th>Сумма</th>
-                                        <th>Статус</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>#1042</td>
-                                        <td>02.12.2026</td>
-                                        <td>2 450 руб.</td>
-                                        <td><span class="status status--done">Доставлен</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>#1038</td>
-                                        <td>25.11.2026</td>
-                                        <td>1 200 руб.</td>
-                                        <td><span class="status status--progress">В пути</span></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <p class="account-hint">История заказов обновляется автоматически после оформления.</p>
-                    </section>
-
-                    <!-- Избранное -->
-                    <section class="account-panel" id="panel-favorites" aria-labelledby="panel-favorites-title" hidden>
-                        <div class="account-panel__head">
-                            <h3 id="panel-favorites-title">Избранное</h3>
-                            <a class="button button--secondary" href="favorites.html">Открыть страницу избранного</a>
-                        </div>
-                        <p class="account-empty" id="account-favorites-empty" hidden>В избранном пока пусто.</p>
-                        <div class="account-list" id="account-favorites-list"></div>
-                    </section>
-
-                    <!-- Корзина -->
-                    <section class="account-panel" id="panel-cart" aria-labelledby="panel-cart-title" hidden>
-                        <div class="account-panel__head">
-                            <h3 id="panel-cart-title">Корзина</h3>
-                            <a class="button button--primary" href="cart.html">Перейти в корзину</a>
-                        </div>
-                        <p class="account-empty" id="account-cart-empty" hidden>Корзина пуста.</p>
-                        <div class="account-list" id="account-cart-list"></div>
-                    </section>
-
-                    <!-- Настройки -->
-                    <section class="account-panel" id="panel-settings" aria-labelledby="panel-settings-title" hidden>
-                        <div class="account-panel__head">
-                            <h3 id="panel-settings-title">Настройки</h3>
-                        </div>
-                        <form class="account-settings" id="account-settings-form">
-                            <label class="account-settings__row">
-                                <input type="checkbox" id="setting-email" checked>
-                                Получать уведомления о заказах на e-mail
-                            </label>
-                            <label class="account-settings__row">
-                                <input type="checkbox" id="setting-sms">
-                                Получать SMS о статусе доставки
-                            </label>
-                            <label class="account-settings__row">
-                                <input type="checkbox" id="setting-news">
-                                Получать новости и акции магазина
-                            </label>
-                            <div class="account-settings__actions">
-                                <button class="button button--primary" type="submit">Сохранить</button>
-                                <span class="account-settings__status" id="settings-status" hidden>Сохранено ✓</span>
-                            </div>
-                        </form>
-                    </section>
-
-                </div>
+                <article class="account-card">
+                    <h3>Избранное</h3>
+                    <p><a href="favorites.html">Перейти в избранное</a></p>
+                </article>
             </div>
         </section>
     </main>
-
-    <!-- Модалка редактирования профиля -->
-    <dialog class="product-dialog" id="edit-profile-dialog" role="dialog" aria-modal="true" aria-labelledby="edit-profile-title">
-        <h2 class="product-dialog__title" id="edit-profile-title">Редактирование профиля</h2>
-        <form class="order-form" id="edit-profile-form">
-            <div class="order-form__field">
-                <label class="order-form__label" for="edit-name">Имя</label>
-                <input class="order-form__input" id="edit-name" name="name" type="text" required>
-            </div>
-            <div class="order-form__field">
-                <label class="order-form__label" for="edit-email">E-mail</label>
-                <input class="order-form__input" id="edit-email" name="email" type="email" required>
-            </div>
-            <div class="order-form__field">
-                <label class="order-form__label" for="edit-phone">Телефон</label>
-                <input class="order-form__input" id="edit-phone" name="phone" type="tel">
-            </div>
-            <div class="order-form__actions">
-                <button class="button button--secondary" type="button" id="cancel-edit-profile">Отмена</button>
-                <button class="button button--primary" type="submit">Сохранить</button>
-            </div>
-        </form>
-    </dialog>
 
     <footer class="site-footer" id="contacts">
         <div class="site-footer__inner">
