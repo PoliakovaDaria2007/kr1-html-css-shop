@@ -29,13 +29,22 @@
                 Леонардо
             </a>
 
-            <!-- Поиск (только на страницах категорий) -->
-            <form class="site-search" action="#" method="get" role="search">
-                <input class="site-search__input" type="search" name="q" placeholder="Поиск в категории..." aria-label="Поиск в категории">
+            <!-- Глобальный поиск по сайту (заменяет поиск по категории) -->
+            <form class="site-search" role="search" action="catalog.html" method="get">
+                <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
+                <input
+                    class="site-search__input"
+                    id="site-search-input"
+                    name="q"
+                    type="search"
+                    placeholder="Поиск по сайту..."
+                    autocomplete="off"
+                    aria-label="Поиск по сайту"
+                >
                 <button class="site-search__button" type="submit" aria-label="Найти">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-                        <path d="M16 16L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
                 </button>
             </form>
@@ -56,6 +65,17 @@
                     </svg>
                     <span class="site-header__action-count" id="favorites-count">0</span>
                 </a>
+
+                <!-- Корзина -->
+                <a class="site-header__action" href="cart.html" aria-label="Перейти в корзину" title="Корзина">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 4H5L7.4 15.2C7.5 15.7 7.9 16 8.4 16H18.6C19.1 16 19.5 15.7 19.6 15.2L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="9" cy="20" r="1.5" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="18" cy="20" r="1.5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="site-header__action-count" id="cart-count" aria-live="polite">0</span>
+                </a>
+
                 <a class="site-header__action" href="account.html" aria-label="Перейти в личный кабинет" title="Личный кабинет">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
@@ -127,6 +147,13 @@
                                     data-title="Нитки мулине хлопковые (12 мотков)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="embroidery-floss-12"
+                                    data-name="Нитки мулине хлопковые (12 мотков)"
+                                    data-price="120"
+                                    data-image="images/embroidery-floss.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -157,6 +184,13 @@
                                     data-action="order" 
                                     data-title="Канва Аида (14 каунт, 50×50 см)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="canvas-aida-14"
+                                    data-name="Канва Аида (14 каунт, 50×50 см)"
+                                    data-price="250"
+                                    data-image="images/canvas-aida.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -190,6 +224,13 @@
                                     data-title="Пяльцы деревянные (диаметр 20 см)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="hoop-wood-20"
+                                    data-name="Пяльцы деревянные (диаметр 20 см)"
+                                    data-price="300"
+                                    data-image="images/hoop.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -221,6 +262,13 @@
                                     data-title="Набор для вышивания «Цветы»">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="embroidery-kit-flowers"
+                                    data-name="Набор для вышивания «Цветы»"
+                                    data-price="850"
+                                    data-image="images/embroidery-kit.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -251,6 +299,13 @@
                                     data-action="order" 
                                     data-title="Иглы для вышивания (12 шт.)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="needles-embroidery-12"
+                                    data-name="Иглы для вышивания (12 шт.)"
+                                    data-price="150"
+                                    data-image="images/needles.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -284,6 +339,13 @@
                                     data-title="Ножницы для рукоделия (загнутые)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="embroidery-scissors"
+                                    data-name="Ножницы для рукоделия (загнутые)"
+                                    data-price="450"
+                                    data-image="images/embroidery-scissors.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -314,6 +376,13 @@
                                     data-action="order" 
                                     data-title="Вдеватель ниток металлический">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="threader-metal"
+                                    data-name="Вдеватель ниток металлический"
+                                    data-price="80"
+                                    data-image="images/threader.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -347,6 +416,13 @@
                                     data-title="Водорастворимая канва (А4)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="water-soluble-canvas-a4"
+                                    data-name="Водорастворимая канва (А4)"
+                                    data-price="350"
+                                    data-image="images/water-soluble-canvas.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -378,6 +454,13 @@
                                     data-title="Станок для вышивания (деревянный)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="embroidery-hoop-stand"
+                                    data-name="Станок для вышивания (деревянный)"
+                                    data-price="3200"
+                                    data-image="images/embroidery-hoop-stand.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -408,6 +491,13 @@
                                     data-action="order" 
                                     data-title="Иглы для бисероплетения (10 шт.)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="beads-needles-10-embroidery"
+                                    data-name="Иглы для бисероплетения (10 шт.)"
+                                    data-price="180"
+                                    data-image="images/beads-needles.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -502,6 +592,7 @@
         <div class="product-dialog__actions">
             <button class="button button--secondary" id="close-product-dialog">Закрыть</button>
             <button class="button button--primary" id="open-order-from-product">Заказать</button>
+            <button class="button button--primary" id="add-to-cart-dialog">В корзину</button>
             <button class="button button--secondary" id="add-to-favorite-dialog" aria-pressed="false">♡ В избранное</button>
         </div>
     </dialog>

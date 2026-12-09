@@ -29,13 +29,22 @@
                 Леонардо
             </a>
 
-            <!-- Поиск (только на страницах категорий) -->
-            <form class="site-search" action="#" method="get" role="search">
-                <input class="site-search__input" type="search" name="q" placeholder="Поиск в категории..." aria-label="Поиск в категории">
+            <!-- Глобальный поиск по сайту (заменяет поиск по категории) -->
+            <form class="site-search" role="search" action="catalog.html" method="get">
+                <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
+                <input
+                    class="site-search__input"
+                    id="site-search-input"
+                    name="q"
+                    type="search"
+                    placeholder="Поиск по сайту..."
+                    autocomplete="off"
+                    aria-label="Поиск по сайту"
+                >
                 <button class="site-search__button" type="submit" aria-label="Найти">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-                        <path d="M16 16L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
                 </button>
             </form>
@@ -56,6 +65,17 @@
                     </svg>
                     <span class="site-header__action-count" id="favorites-count">0</span>
                 </a>
+
+                <!-- Корзина -->
+                <a class="site-header__action" href="cart.html" aria-label="Перейти в корзину" title="Корзина">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 4H5L7.4 15.2C7.5 15.7 7.9 16 8.4 16H18.6C19.1 16 19.5 15.7 19.6 15.2L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="9" cy="20" r="1.5" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="18" cy="20" r="1.5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="site-header__action-count" id="cart-count" aria-live="polite">0</span>
+                </a>
+
                 <a class="site-header__action" href="account.html" aria-label="Перейти в личный кабинет" title="Личный кабинет">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
@@ -127,6 +147,13 @@
                                     data-title="Ткань хлопок (100%, принт)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="fabric-cotton"
+                                    data-name="Ткань хлопок (100%, принт)"
+                                    data-price="550"
+                                    data-image="images/fabric-cotton.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -157,6 +184,13 @@
                                     data-action="order" 
                                     data-title="Нитки швейные (24 катушки)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="threads-set-24"
+                                    data-name="Нитки швейные (24 катушки)"
+                                    data-price="300"
+                                    data-image="images/threads-set.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -190,6 +224,13 @@
                                     data-title="Ножницы портновские (25 см)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="sewing-scissors-25"
+                                    data-name="Ножницы портновские (25 см)"
+                                    data-price="650"
+                                    data-image="images/sewing-scissors.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -221,6 +262,13 @@
                                     data-title="Сантиметровая лента (150 см)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="measuring-tape-150"
+                                    data-name="Сантиметровая лента (150 см)"
+                                    data-price="100"
+                                    data-image="images/measuring-tape.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -251,6 +299,13 @@
                                     data-action="order" 
                                     data-title="Булавки портновские (100 шт.)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="pins-100"
+                                    data-name="Булавки портновские (100 шт.)"
+                                    data-price="150"
+                                    data-image="images/pins.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -284,6 +339,13 @@
                                     data-title="Молния потайная (20 см, черная)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="zipper-hidden-20"
+                                    data-name="Молния потайная (20 см, черная)"
+                                    data-price="80"
+                                    data-image="images/zipper.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -314,6 +376,13 @@
                                     data-action="order" 
                                     data-title="Мел портновский (4 шт.)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="chalk-4"
+                                    data-name="Мел портновский (4 шт.)"
+                                    data-price="120"
+                                    data-image="images/chalk.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -347,6 +416,13 @@
                                     data-title="Ткань лен (100%, натуральный)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="fabric-linen"
+                                    data-name="Ткань лен (100%, натуральный)"
+                                    data-price="750"
+                                    data-image="images/fabric-linen.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -378,6 +454,13 @@
                                     data-title="Распарыватель (деревянная ручка)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="ripper-wood"
+                                    data-name="Распарыватель (деревянная ручка)"
+                                    data-price="90"
+                                    data-image="images/ripper.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -408,6 +491,13 @@
                                     data-action="order" 
                                     data-title="Пуговицы (набор 50 шт.)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="buttons-50"
+                                    data-name="Пуговицы (набор 50 шт.)"
+                                    data-price="180"
+                                    data-image="images/buttons.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -502,6 +592,7 @@
         <div class="product-dialog__actions">
             <button class="button button--secondary" id="close-product-dialog">Закрыть</button>
             <button class="button button--primary" id="open-order-from-product">Заказать</button>
+            <button class="button button--primary" id="add-to-cart-dialog">В корзину</button>
             <button class="button button--secondary" id="add-to-favorite-dialog" aria-pressed="false">♡ В избранное</button>
         </div>
     </dialog>

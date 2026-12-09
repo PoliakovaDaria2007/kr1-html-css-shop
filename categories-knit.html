@@ -29,13 +29,22 @@
                 Леонардо
             </a>
 
-            <!-- Поиск (только на страницах категорий) -->
-            <form class="site-search" action="#" method="get" role="search">
-                <input class="site-search__input" type="search" name="q" placeholder="Поиск в категории..." aria-label="Поиск в категории">
+            <!-- Глобальный поиск по сайту (заменяет поиск по категории) -->
+            <form class="site-search" role="search" action="catalog.html" method="get">
+                <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
+                <input
+                    class="site-search__input"
+                    id="site-search-input"
+                    name="q"
+                    type="search"
+                    placeholder="Поиск по сайту..."
+                    autocomplete="off"
+                    aria-label="Поиск по сайту"
+                >
                 <button class="site-search__button" type="submit" aria-label="Найти">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-                        <path d="M16 16L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
                 </button>
             </form>
@@ -56,6 +65,17 @@
                     </svg>
                     <span class="site-header__action-count" id="favorites-count">0</span>
                 </a>
+
+                <!-- Корзина -->
+                <a class="site-header__action" href="cart.html" aria-label="Перейти в корзину" title="Корзина">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 4H5L7.4 15.2C7.5 15.7 7.9 16 8.4 16H18.6C19.1 16 19.5 15.7 19.6 15.2L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="9" cy="20" r="1.5" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="18" cy="20" r="1.5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="site-header__action-count" id="cart-count" aria-live="polite">0</span>
+                </a>
+
                 <a class="site-header__action" href="account.html" aria-label="Перейти в личный кабинет" title="Личный кабинет">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
@@ -127,6 +147,13 @@
                                     data-title="Пряжа мериносовая (100% шерсть)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="yarn-merino"
+                                    data-name="Пряжа мериносовая (100% шерсть)"
+                                    data-price="450"
+                                    data-image="images/yarn.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -157,6 +184,13 @@
                                     data-action="order" 
                                     data-title="Спицы бамбуковые (набор 5 шт.)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="knitting-needles-bamboo"
+                                    data-name="Спицы бамбуковые (набор 5 шт.)"
+                                    data-price="350"
+                                    data-image="images/knitting-needles.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -190,6 +224,13 @@
                                     data-title="Крючок для вязания (4 мм)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="crochet-4mm"
+                                    data-name="Крючок для вязания (4 мм)"
+                                    data-price="150"
+                                    data-image="images/crochet.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -221,6 +262,13 @@
                                     data-title="Пряжа альпака (50% альпака)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="alpaca-yarn"
+                                    data-name="Пряжа альпака (50% альпака)"
+                                    data-price="800"
+                                    data-image="images/alpaca.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -251,6 +299,13 @@
                                     data-action="order" 
                                     data-title="Спицы круговые (80 см, 3.5 мм)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="circular-needles-80"
+                                    data-name="Спицы круговые (80 см, 3.5 мм)"
+                                    data-price="550"
+                                    data-image="images/circular-needles.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -284,6 +339,13 @@
                                     data-title="Пряжа мохер (70% мохер)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="mohair-yarn"
+                                    data-name="Пряжа мохер (70% мохер)"
+                                    data-price="600"
+                                    data-image="images/mohair.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -314,6 +376,13 @@
                                     data-action="order" 
                                     data-title="Маркеры для вязания (20 шт.)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="markers-knit-20"
+                                    data-name="Маркеры для вязания (20 шт.)"
+                                    data-price="200"
+                                    data-image="images/markers-knit.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -347,6 +416,13 @@
                                     data-title="Пряжа хлопковая (100% хлопок)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="cotton-yarn"
+                                    data-name="Пряжа хлопковая (100% хлопок)"
+                                    data-price="300"
+                                    data-image="images/cotton-yarn.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -378,6 +454,13 @@
                                     data-title="Набор крючков (9 шт., с чехлом)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="hooks-set-9"
+                                    data-name="Набор крючков (9 шт., с чехлом)"
+                                    data-price="700"
+                                    data-image="images/hooks-set.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -408,6 +491,13 @@
                                     data-action="order" 
                                     data-title="Пряжа ангоровая (40% ангора)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="angora-yarn"
+                                    data-name="Пряжа ангоровая (40% ангора)"
+                                    data-price="550"
+                                    data-image="images/angora.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -502,6 +592,7 @@
         <div class="product-dialog__actions">
             <button class="button button--secondary" id="close-product-dialog">Закрыть</button>
             <button class="button button--primary" id="open-order-from-product">Заказать</button>
+            <button class="button button--primary" id="add-to-cart-dialog">В корзину</button>
             <button class="button button--secondary" id="add-to-favorite-dialog" aria-pressed="false">♡ В избранное</button>
         </div>
     </dialog>

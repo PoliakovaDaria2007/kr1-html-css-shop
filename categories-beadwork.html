@@ -29,13 +29,22 @@
                 Леонардо
             </a>
 
-            <!-- Поиск (только на страницах категорий) -->
-            <form class="site-search" action="#" method="get" role="search">
-                <input class="site-search__input" type="search" name="q" placeholder="Поиск в категории..." aria-label="Поиск в категории">
+            <!-- Глобальный поиск по сайту (заменяет поиск по категории) -->
+            <form class="site-search" role="search" action="catalog.html" method="get">
+                <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
+                <input
+                    class="site-search__input"
+                    id="site-search-input"
+                    name="q"
+                    type="search"
+                    placeholder="Поиск по сайту..."
+                    autocomplete="off"
+                    aria-label="Поиск по сайту"
+                >
                 <button class="site-search__button" type="submit" aria-label="Найти">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                         <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
-                        <path d="M16 16L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M20 20L16.5 16.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     </svg>
                 </button>
             </form>
@@ -56,6 +65,17 @@
                     </svg>
                     <span class="site-header__action-count" id="favorites-count">0</span>
                 </a>
+
+                <!-- Корзина -->
+                <a class="site-header__action" href="cart.html" aria-label="Перейти в корзину" title="Корзина">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <path d="M3 4H5L7.4 15.2C7.5 15.7 7.9 16 8.4 16H18.6C19.1 16 19.5 15.7 19.6 15.2L21 8H6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="9" cy="20" r="1.5" stroke="currentColor" stroke-width="2"/>
+                        <circle cx="18" cy="20" r="1.5" stroke="currentColor" stroke-width="2"/>
+                    </svg>
+                    <span class="site-header__action-count" id="cart-count" aria-live="polite">0</span>
+                </a>
+
                 <a class="site-header__action" href="account.html" aria-label="Перейти в личный кабинет" title="Личный кабинет">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
@@ -127,6 +147,13 @@
                                     data-title="Бисер чешский (набор 12 цветов, 10/0)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="beads-set-12"
+                                    data-name="Бисер чешский (набор 12 цветов, 10/0)"
+                                    data-price="350"
+                                    data-image="images/beads-set.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -157,6 +184,13 @@
                                     data-action="order" 
                                     data-title="Проволока для бисероплетения (0.3 мм, 10 м)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="beading-wire-03"
+                                    data-name="Проволока для бисероплетения (0.3 мм, 10 м)"
+                                    data-price="150"
+                                    data-image="images/beading-wire.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -190,6 +224,13 @@
                                     data-title="Иглы для бисера (набор 10 шт.)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="beads-needles-10"
+                                    data-name="Иглы для бисера (набор 10 шт.)"
+                                    data-price="180"
+                                    data-image="images/beads-needles.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -221,6 +262,13 @@
                                     data-title="Леска для бисероплетения (0.2 мм, 50 м)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="fishing-line-02"
+                                    data-name="Леска для бисероплетения (0.2 мм, 50 м)"
+                                    data-price="120"
+                                    data-image="images/fishing-line.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -251,6 +299,13 @@
                                     data-action="order" 
                                     data-title="Станок для бисероплетения (деревянный)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="beading-loom-wood"
+                                    data-name="Станок для бисероплетения (деревянный)"
+                                    data-price="1200"
+                                    data-image="images/beading-loom.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -284,6 +339,13 @@
                                     data-title="Бисер прозрачный (50 г, 8/0)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="beads-transparent-50"
+                                    data-name="Бисер прозрачный (50 г, 8/0)"
+                                    data-price="200"
+                                    data-image="images/beads-czech.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -314,6 +376,13 @@
                                     data-action="order" 
                                     data-title="Фурнитура для бижутерии (набор)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="charms-set"
+                                    data-name="Фурнитура для бижутерии (набор)"
+                                    data-price="250"
+                                    data-image="images/charms.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -347,6 +416,13 @@
                                     data-title="Стеклярус (6 мм, 20 г, микс)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="bugle-beads-6"
+                                    data-name="Стеклярус (6 мм, 20 г, микс)"
+                                    data-price="150"
+                                    data-image="images/bugle-beads.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -378,6 +454,13 @@
                                     data-title="Натуральные камни (бусины 8 мм)">
                                 Заказать
                             </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="natural-stones-8"
+                                    data-name="Натуральные камни (бусины 8 мм)"
+                                    data-price="400"
+                                    data-image="images/natural-stones.jpg">
+                                В корзину
+                            </button>
                         </div>
                     </article>
 
@@ -408,6 +491,13 @@
                                     data-action="order" 
                                     data-title="Органайзер для бисера (24 контейнера)">
                                 Заказать
+                            </button>
+                            <button class="button button--primary product-card__button add-to-cart"
+                                    data-id="organizer-24"
+                                    data-name="Органайзер для бисера (24 контейнера)"
+                                    data-price="600"
+                                    data-image="images/organizer.jpg">
+                                В корзину
                             </button>
                         </div>
                     </article>
@@ -502,6 +592,7 @@
         <div class="product-dialog__actions">
             <button class="button button--secondary" id="close-product-dialog">Закрыть</button>
             <button class="button button--primary" id="open-order-from-product">Заказать</button>
+            <button class="button button--primary" id="add-to-cart-dialog">В корзину</button>
             <button class="button button--secondary" id="add-to-favorite-dialog" aria-pressed="false">♡ В избранное</button>
         </div>
     </dialog>
