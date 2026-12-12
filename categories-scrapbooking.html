@@ -29,7 +29,16 @@
                 Леонардо
             </a>
 
-            <!-- Глобальный поиск по сайту (заменяет поиск по категории) -->
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="about_us.html">О нас</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <!-- Глобальный поиск по сайту -->
             <form class="site-search" role="search" action="catalog.html" method="get">
                 <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
                 <input
@@ -49,16 +58,15 @@
                 </button>
             </form>
 
-            <nav class="site-nav" aria-label="Основная навигация">
-                <ul class="site-nav__list">
-                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="about_us.html">О нас</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-                </ul>
-            </nav>
-
             <div class="site-header__actions">
+                <!-- Кнопка переключения темы -->
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Сменить тему">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
                 <a class="site-header__action" href="favorites.html" aria-label="Перейти в избранное" title="Избранное">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M12 21C12 21 4 13.5 4 8.5C4 5.42 6.42 3 9.5 3C11.24 3 12.91 3.81 14 5.08C15.09 3.81 16.76 3 18.5 3C21.58 3 24 5.42 24 8.5C24 13.5 16 21 16 21H12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -123,18 +131,18 @@
                         <span class="product-card__badge" aria-hidden="true">Хит</span>
                         <img src="images/scrap-paper.jpg" alt="Набор двусторонней бумаги для скрапбукинга" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Набор бумаги для скрапбукинга (20 листов, 30×30 см)" 
+                                data-favorite="Бумага для скрапбукинга (двусторонняя, 20 листов, 30×30 см)" 
                                 data-price="450" 
                                 data-image="images/scrap-paper.jpg" 
-                                aria-label="Добавить Набор бумаги для скрапбукинга в избранное" 
+                                aria-label="Добавить Бумага для скрапбукинга в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Набор бумаги для скрапбукинга (20 листов, 30×30 см)</h3>
+                        <h3 class="product-card__title">Бумага для скрапбукинга (двусторонняя, 20 листов, 30×30 см)</h3>
                         <p class="product-card__description">Двусторонняя бумага. 20 листов, 30×30 см. Разнообразные принты.</p>
                         <p class="product-card__price">Цена: 450 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Набор бумаги для скрапбукинга (20 листов, 30×30 см)" 
+                                    data-title="Бумага для скрапбукинга (двусторонняя, 20 листов, 30×30 см)" 
                                     data-price="450" 
                                     data-category="Скрапбукинг" 
                                     data-stock="В наличии"
@@ -144,12 +152,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Набор бумаги для скрапбукинга (20 листов, 30×30 см)">
+                                    data-title="Бумага для скрапбукинга (двусторонняя, 20 листов, 30×30 см)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="scrap-paper-20"
-                                    data-name="Набор бумаги для скрапбукинга (20 листов, 30×30 см)"
+                                    data-name="Бумага для скрапбукинга (двусторонняя, 20 листов, 30×30 см)"
                                     data-price="450"
                                     data-image="images/scrap-paper.jpg">
                                 В корзину
@@ -161,18 +169,18 @@
                     <article class="product-card">
                         <img src="images/stamps.jpg" alt="Набор силиконовых штампов" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Набор штампов (силиконовые, 12 шт.)" 
+                                data-favorite="Штампы силиконовые (набор 12 шт.)" 
                                 data-price="800" 
                                 data-image="images/stamps.jpg" 
-                                aria-label="Добавить Набор штампов в избранное" 
+                                aria-label="Добавить Штампы силиконовые в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Набор штампов (силиконовые, 12 шт.)</h3>
+                        <h3 class="product-card__title">Штампы силиконовые (набор 12 шт.)</h3>
                         <p class="product-card__description">Силиконовые штампы. 12 штук, четкий оттиск, для чернил.</p>
                         <p class="product-card__price">Цена: 800 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Набор штампов (силиконовые, 12 шт.)" 
+                                    data-title="Штампы силиконовые (набор 12 шт.)" 
                                     data-price="800" 
                                     data-category="Скрапбукинг" 
                                     data-stock="В наличии"
@@ -182,12 +190,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Набор штампов (силиконовые, 12 шт.)">
+                                    data-title="Штампы силиконовые (набор 12 шт.)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="stamps-silicone-12"
-                                    data-name="Набор штампов (силиконовые, 12 шт.)"
+                                    data-name="Штампы силиконовые (набор 12 шт.)"
                                     data-price="800"
                                     data-image="images/stamps.jpg">
                                 В корзину
@@ -200,18 +208,18 @@
                         <span class="product-card__badge" aria-hidden="true">Скидка</span>
                         <img src="images/hole-punch.jpg" alt="Фигурный дырокол Снежинка" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Дырокол фигурный «Снежинка»" 
+                                data-favorite="Дырокол фигурный «Снежинка» (для вырубки)" 
                                 data-price="550" 
                                 data-image="images/hole-punch.jpg" 
                                 aria-label="Добавить Дырокол фигурный в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Дырокол фигурный «Снежинка»</h3>
+                        <h3 class="product-card__title">Дырокол фигурный «Снежинка» (для вырубки)</h3>
                         <p class="product-card__description">Фигурный дырокол для вырубок. Удобный рычаг, для открыток и альбомов.</p>
                         <p class="product-card__price">Цена: 550 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Дырокол фигурный «Снежинка»" 
+                                    data-title="Дырокол фигурный «Снежинка» (для вырубки)" 
                                     data-price="550" 
                                     data-category="Скрапбукинг" 
                                     data-stock="Осталось мало"
@@ -221,12 +229,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Дырокол фигурный «Снежинка»">
+                                    data-title="Дырокол фигурный «Снежинка» (для вырубки)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="hole-punch-snowflake"
-                                    data-name="Дырокол фигурный «Снежинка»"
+                                    data-name="Дырокол фигурный «Снежинка» (для вырубки)"
                                     data-price="550"
                                     data-image="images/hole-punch.jpg">
                                 В корзину
@@ -238,18 +246,18 @@
                     <article class="product-card">
                         <img src="images/glue.jpg" alt="Жидкий клей для скрапбукинга с дозатором" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Клей для скрапбукинга (жидкий, 50 мл)" 
+                                data-favorite="Клей для скрапбукинга (жидкий, 50 мл, с дозатором)" 
                                 data-price="250" 
                                 data-image="images/glue.jpg" 
                                 aria-label="Добавить Клей для скрапбукинга в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Клей для скрапбукинга (жидкий, 50 мл)</h3>
+                        <h3 class="product-card__title">Клей для скрапбукинга (жидкий, 50 мл, с дозатором)</h3>
                         <p class="product-card__description">Жидкий клей с дозатором. 50 мл, не деформирует бумагу.</p>
                         <p class="product-card__price">Цена: 250 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Клей для скрапбукинга (жидкий, 50 мл)" 
+                                    data-title="Клей для скрапбукинга (жидкий, 50 мл, с дозатором)" 
                                     data-price="250" 
                                     data-category="Скрапбукинг" 
                                     data-stock="В наличии"
@@ -259,12 +267,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Клей для скрапбукинга (жидкий, 50 мл)">
+                                    data-title="Клей для скрапбукинга (жидкий, 50 мл, с дозатором)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="glue-scrap-50"
-                                    data-name="Клей для скрапбукинга (жидкий, 50 мл)"
+                                    data-name="Клей для скрапбукинга (жидкий, 50 мл, с дозатором)"
                                     data-price="250"
                                     data-image="images/glue.jpg">
                                 В корзину
@@ -276,18 +284,18 @@
                     <article class="product-card">
                         <img src="images/chipboard.jpg" alt="Деревянные заготовки чипборд" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Чипборд для декора (деревянные заготовки)" 
+                                data-favorite="Чипборд для декора (деревянные заготовки, набор)" 
                                 data-price="300" 
                                 data-image="images/chipboard.jpg" 
                                 aria-label="Добавить Чипборд для декора в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Чипборд для декора (деревянные заготовки)</h3>
+                        <h3 class="product-card__title">Чипборд для декора (деревянные заготовки, набор)</h3>
                         <p class="product-card__description">Деревянные заготовки для объёма. Можно окрашивать и тонировать.</p>
                         <p class="product-card__price">Цена: 300 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Чипборд для декора (деревянные заготовки)" 
+                                    data-title="Чипборд для декора (деревянные заготовки, набор)" 
                                     data-price="300" 
                                     data-category="Скрапбукинг" 
                                     data-stock="В наличии"
@@ -297,12 +305,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Чипборд для декора (деревянные заготовки)">
+                                    data-title="Чипборд для декора (деревянные заготовки, набор)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="chipboard-wood"
-                                    data-name="Чипборд для декора (деревянные заготовки)"
+                                    data-name="Чипборд для декора (деревянные заготовки, набор)"
                                     data-price="300"
                                     data-image="images/chipboard.jpg">
                                 В корзину
@@ -315,18 +323,18 @@
                         <span class="product-card__badge" aria-hidden="true">Новинка</span>
                         <img src="images/ribbon.jpg" alt="Набор атласных лент" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Ленты атласные (набор 10 шт.)" 
+                                data-favorite="Ленты атласные (набор 10 шт., 1 м каждая)" 
                                 data-price="200" 
                                 data-image="images/ribbon.jpg" 
                                 aria-label="Добавить Ленты атласные в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Ленты атласные (набор 10 шт.)</h3>
+                        <h3 class="product-card__title">Ленты атласные (набор 10 шт., 1 м каждая)</h3>
                         <p class="product-card__description">Атласные ленты разных цветов. 10 штук, для бантов и закладок.</p>
                         <p class="product-card__price">Цена: 200 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Ленты атласные (набор 10 шт.)" 
+                                    data-title="Ленты атласные (набор 10 шт., 1 м каждая)" 
                                     data-price="200" 
                                     data-category="Скрапбукинг" 
                                     data-stock="В наличии"
@@ -336,12 +344,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Ленты атласные (набор 10 шт.)">
+                                    data-title="Ленты атласные (набор 10 шт., 1 м каждая)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="ribbon-10"
-                                    data-name="Ленты атласные (набор 10 шт.)"
+                                    data-name="Ленты атласные (набор 10 шт., 1 м каждая)"
                                     data-price="200"
                                     data-image="images/ribbon.jpg">
                                 В корзину
@@ -353,18 +361,18 @@
                     <article class="product-card">
                         <img src="images/stickers.jpg" alt="Лист с объемными декоративными наклейками" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Наклейки декоративные (объемные)" 
+                                data-favorite="Наклейки декоративные (объемные, 1 лист)" 
                                 data-price="150" 
                                 data-image="images/stickers.jpg" 
                                 aria-label="Добавить Наклейки декоративные в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Наклейки декоративные (объемные)</h3>
+                        <h3 class="product-card__title">Наклейки декоративные (объемные, 1 лист)</h3>
                         <p class="product-card__description">Объемные наклейки, 1 лист. Цветы, бабочки и другие элементы.</p>
                         <p class="product-card__price"> Цена: 150 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Наклейки декоративные (объемные)" 
+                                    data-title="Наклейки декоративные (объемные, 1 лист)" 
                                     data-price="150" 
                                     data-category="Скрапбукинг" 
                                     data-stock="В наличии"
@@ -374,12 +382,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Наклейки декоративные (объемные)">
+                                    data-title="Наклейки декоративные (объемные, 1 лист)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="stickers-volumetric"
-                                    data-name="Наклейки декоративные (объемные)"
+                                    data-name="Наклейки декоративные (объемные, 1 лист)"
                                     data-price="150"
                                     data-image="images/stickers.jpg">
                                 В корзину
@@ -392,18 +400,18 @@
                         <span class="product-card__badge" aria-hidden="true">Скидка</span>
                         <img src="images/ink-pad.jpg" alt="Штемпельная подушечка коричневая" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Чернильная подушечка (коричневая)" 
+                                data-favorite="Подушечка штемпельная (коричневая, водная основа)" 
                                 data-price="350" 
                                 data-image="images/ink-pad.jpg" 
-                                aria-label="Добавить Чернильная подушечка в избранное" 
+                                aria-label="Добавить Подушечка штемпельная в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Чернильная подушечка (коричневая)</h3>
+                        <h3 class="product-card__title">Подушечка штемпельная (коричневая, водная основа)</h3>
                         <p class="product-card__description">Чернила на водной основе. Цвет коричневый, четкий оттиск.</p>
                         <p class="product-card__price">Цена: 350 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Чернильная подушечка (коричневая)" 
+                                    data-title="Подушечка штемпельная (коричневая, водная основа)" 
                                     data-price="350" 
                                     data-category="Скрапбукинг" 
                                     data-stock="В наличии"
@@ -413,12 +421,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Чернильная подушечка (коричневая)">
+                                    data-title="Подушечка штемпельная (коричневая, водная основа)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="ink-pad-brown"
-                                    data-name="Чернильная подушечка (коричневая)"
+                                    data-name="Подушечка штемпельная (коричневая, водная основа)"
                                     data-price="350"
                                     data-image="images/ink-pad.jpg">
                                 В корзину
@@ -430,18 +438,18 @@
                     <article class="product-card">
                         <img src="images/cutting-mat.jpg" alt="Самовосстанавливающийся коврик для резки" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Коврик для резки (А4, самовосстанавливающийся)" 
+                                data-favorite="Коврик для резки (А4, самовосстанавливающийся, двусторонний)" 
                                 data-price="950" 
                                 data-image="images/cutting-mat.jpg" 
                                 aria-label="Добавить Коврик для резки в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Коврик для резки (А4, самовосстанавливающийся)</h3>
+                        <h3 class="product-card__title">Коврик для резки (А4, самовосстанавливающийся, двусторонний)</h3>
                         <p class="product-card__description">Двусторонний коврик А4. Самовосстанавливающаяся поверхность.</p>
                         <p class="product-card__price">Цена: 950 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Коврик для резки (А4, самовосстанавливающийся)" 
+                                    data-title="Коврик для резки (А4, самовосстанавливающийся, двусторонний)" 
                                     data-price="950" 
                                     data-category="Скрапбукинг" 
                                     data-stock="В наличии"
@@ -451,12 +459,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Коврик для резки (А4, самовосстанавливающийся)">
+                                    data-title="Коврик для резки (А4, самовосстанавливающийся, двусторонний)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="cutting-mat-a4"
-                                    data-name="Коврик для резки (А4, самовосстанавливающийся)"
+                                    data-name="Коврик для резки (А4, самовосстанавливающийся, двусторонний)"
                                     data-price="950"
                                     data-image="images/cutting-mat.jpg">
                                 В корзину
@@ -468,18 +476,18 @@
                     <article class="product-card">
                         <img src="images/brads.jpg" alt="Набор брадсов металлик" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Брадсы (гвоздики, 50 шт.)" 
+                                data-favorite="Брадсы (гвоздики, 50 шт., металлик)" 
                                 data-price="180" 
                                 data-image="images/brads.jpg" 
                                 aria-label="Добавить Брадсы (гвоздики) в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Брадсы (гвоздики, 50 шт.)</h3>
+                        <h3 class="product-card__title">Брадсы (гвоздики, 50 шт., металлик)</h3>
                         <p class="product-card__description">Металлические брадсы, 50 штук. Для крепления декора.</p>
                         <p class="product-card__price">Цена: 180 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Брадсы (гвоздики, 50 шт.)" 
+                                    data-title="Брадсы (гвоздики, 50 шт., металлик)" 
                                     data-price="180" 
                                     data-category="Скрапбукинг" 
                                     data-stock="В наличии"
@@ -489,12 +497,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Брадсы (гвоздики, 50 шт.)">
+                                    data-title="Брадсы (гвоздики, 50 шт., металлик)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="brads-50"
-                                    data-name="Брадсы (гвоздики, 50 шт.)"
+                                    data-name="Брадсы (гвоздики, 50 шт., металлик)"
                                     data-price="180"
                                     data-image="images/brads.jpg">
                                 В корзину
@@ -656,5 +664,8 @@
             </form>
         </div>
     </div>
+
+    <!-- Контейнер для уведомлений (тостов) -->
+    <div class="toast-container" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

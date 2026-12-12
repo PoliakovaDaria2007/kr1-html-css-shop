@@ -29,7 +29,16 @@
                 Леонардо
             </a>
 
-            <!-- Глобальный поиск по сайту (заменяет поиск по категории) -->
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="about_us.html">О нас</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <!-- Глобальный поиск по сайту -->
             <form class="site-search" role="search" action="catalog.html" method="get">
                 <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
                 <input
@@ -49,16 +58,15 @@
                 </button>
             </form>
 
-            <nav class="site-nav" aria-label="Основная навигация">
-                <ul class="site-nav__list">
-                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="about_us.html">О нас</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-                </ul>
-            </nav>
-
             <div class="site-header__actions">
+                <!-- Кнопка переключения темы -->
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Сменить тему">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
                 <a class="site-header__action" href="favorites.html" aria-label="Перейти в избранное" title="Избранное">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M12 21C12 21 4 13.5 4 8.5C4 5.42 6.42 3 9.5 3C11.24 3 12.91 3.81 14 5.08C15.09 3.81 16.76 3 18.5 3C21.58 3 24 5.42 24 8.5C24 13.5 16 21 16 21H12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -123,18 +131,18 @@
                         <span class="product-card__badge" aria-hidden="true">Хит</span>
                         <img src="images/clay.jpg" alt="Скульптурная глина серого цвета" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Глина скульптурная (5 кг)" 
+                                data-favorite="Глина скульптурная (5 кг, натуральная, серая)" 
                                 data-price="650" 
                                 data-image="images/clay.jpg" 
                                 aria-label="Добавить Глина скульптурная в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Глина скульптурная (5 кг)</h3>
+                        <h3 class="product-card__title">Глина скульптурная (5 кг, натуральная, серая)</h3>
                         <p class="product-card__description">Натуральная серая глина. 5 кг, высокая пластичность, для крупных фигур.</p>
                         <p class="product-card__price">Цена: 650 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Глина скульптурная (5 кг)" 
+                                    data-title="Глина скульптурная (5 кг, натуральная, серая)" 
                                     data-price="650" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="В наличии"
@@ -144,12 +152,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Глина скульптурная (5 кг)">
+                                    data-title="Глина скульптурная (5 кг, натуральная, серая)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="clay-sculpting-5"
-                                    data-name="Глина скульптурная (5 кг)"
+                                    data-name="Глина скульптурная (5 кг, натуральная, серая)"
                                     data-price="650"
                                     data-image="images/clay.jpg">
                                 В корзину
@@ -161,18 +169,18 @@
                     <article class="product-card">
                         <img src="images/plasticine.jpg" alt="Набор скульптурного пластилина" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Пластилин скульптурный (10 цветов)" 
+                                data-favorite="Пластилин скульптурный (10 цветов, 500 г)" 
                                 data-price="250" 
                                 data-image="images/plasticine.jpg" 
                                 aria-label="Добавить Пластилин скульптурный в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Пластилин скульптурный (10 цветов)</h3>
+                        <h3 class="product-card__title">Пластилин скульптурный (10 цветов, 500 г)</h3>
                         <p class="product-card__description">Набор 10 цветов, 500 г. Твердый, отлично держит мелкие детали.</p>
                         <p class="product-card__price">Цена: 250 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Пластилин скульптурный (10 цветов)" 
+                                    data-title="Пластилин скульптурный (10 цветов, 500 г)" 
                                     data-price="250" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="В наличии"
@@ -182,12 +190,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Пластилин скульптурный (10 цветов)">
+                                    data-title="Пластилин скульптурный (10 цветов, 500 г)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="plasticine-sculpting-10"
-                                    data-name="Пластилин скульптурный (10 цветов)"
+                                    data-name="Пластилин скульптурный (10 цветов, 500 г)"
                                     data-price="250"
                                     data-image="images/plasticine.jpg">
                                 В корзину
@@ -200,18 +208,18 @@
                         <span class="product-card__badge" aria-hidden="true">Скидка</span>
                         <img src="images/polymer-clay.jpg" alt="Набор запекаемой полимерной глины" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Полимерная глина (6 цветов, запекаемая)" 
+                                data-favorite="Полимерная глина (6 цветов, запекаемая, пластика)" 
                                 data-price="350" 
                                 data-image="images/polymer-clay.jpg" 
                                 aria-label="Добавить Полимерная глина в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Полимерная глина (6 цветов, запекаемая)</h3>
+                        <h3 class="product-card__title">Полимерная глина (6 цветов, запекаемая, пластика)</h3>
                         <p class="product-card__description">Запекаемая пластика. 6 цветов, после запекания становится прочной.</p>
                         <p class="product-card__price">Цена: 350 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Полимерная глина (6 цветов, запекаемая)" 
+                                    data-title="Полимерная глина (6 цветов, запекаемая, пластика)" 
                                     data-price="350" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="Осталось мало"
@@ -221,12 +229,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Полимерная глина (6 цветов, запекаемая)">
+                                    data-title="Полимерная глина (6 цветов, запекаемая, пластика)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="polymer-clay-6"
-                                    data-name="Полимерная глина (6 цветов, запекаемая)"
+                                    data-name="Полимерная глина (6 цветов, запекаемая, пластика)"
                                     data-price="350"
                                     data-image="images/polymer-clay.jpg">
                                 В корзину
@@ -238,18 +246,18 @@
                     <article class="product-card">
                         <img src="images/stacks.jpg" alt="Набор пластиковых стеков для лепки" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Стеки для лепки (10 шт., пластик)" 
+                                data-favorite="Стеки для лепки (10 шт., пластик, разные наконечники)" 
                                 data-price="300" 
                                 data-image="images/stacks.jpg" 
                                 aria-label="Добавить Стеки для лепки в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Стеки для лепки (10 шт., пластик)</h3>
+                        <h3 class="product-card__title">Стеки для лепки (10 шт., пластик, разные наконечники)</h3>
                         <p class="product-card__description">Набор пластиковых стеков. 10 штук, разные наконечники.</p>
                         <p class="product-card__price">Цена: 300 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Стеки для лепки (10 шт., пластик)" 
+                                    data-title="Стеки для лепки (10 шт., пластик, разные наконечники)" 
                                     data-price="300" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="В наличии"
@@ -259,12 +267,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Стеки для лепки (10 шт., пластик)">
+                                    data-title="Стеки для лепки (10 шт., пластик, разные наконечники)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="stacks-plastic-10"
-                                    data-name="Стеки для лепки (10 шт., пластик)"
+                                    data-name="Стеки для лепки (10 шт., пластик, разные наконечники)"
                                     data-price="300"
                                     data-image="images/stacks.jpg">
                                 В корзину
@@ -276,18 +284,18 @@
                     <article class="product-card">
                         <img src="images/mold.jpg" alt="Силиконовый молд для цветов" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Молд силиконовый для цветов" 
+                                data-favorite="Молд силиконовый для цветов (гибкий)" 
                                 data-price="400" 
                                 data-image="images/mold.jpg" 
                                 aria-label="Добавить Молд силиконовый в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Молд силиконовый для цветов</h3>
+                        <h3 class="product-card__title">Молд силиконовый для цветов (гибкий)</h3>
                         <p class="product-card__description">Форма для создания реалистичных цветов и листьев.</p>
                         <p class="product-card__price">Цена: 400 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Молд силиконовый для цветов" 
+                                    data-title="Молд силиконовый для цветов (гибкий)" 
                                     data-price="400" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="В наличии"
@@ -297,12 +305,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Молд силиконовый для цветов">
+                                    data-title="Молд силиконовый для цветов (гибкий)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="mold-flowers"
-                                    data-name="Молд силиконовый для цветов"
+                                    data-name="Молд силиконовый для цветов (гибкий)"
                                     data-price="400"
                                     data-image="images/mold.jpg">
                                 В корзину
@@ -315,18 +323,18 @@
                         <span class="product-card__badge" aria-hidden="true">Новинка</span>
                         <img src="images/paint-clay.jpg" alt="Набор акриловых красок для глины" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Краски для глины (6 цветов)" 
+                                data-favorite="Краски для глины (6 цветов, акриловые)" 
                                 data-price="450" 
                                 data-image="images/paint-clay.jpg" 
                                 aria-label="Добавить Краски для глины в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Краски для глины (6 цветов)</h3>
+                        <h3 class="product-card__title">Краски для глины (6 цветов, акриловые)</h3>
                         <p class="product-card__description">Акриловые краски для росписи глины и гипса. 6 цветов.</p>
                         <p class="product-card__price">Цена: 450 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Краски для глины (6 цветов)" 
+                                    data-title="Краски для глины (6 цветов, акриловые)" 
                                     data-price="450" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="В наличии"
@@ -336,12 +344,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Краски для глины (6 цветов)">
+                                    data-title="Краски для глины (6 цветов, акриловые)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="paint-clay-6"
-                                    data-name="Краски для глины (6 цветов)"
+                                    data-name="Краски для глины (6 цветов, акриловые)"
                                     data-price="450"
                                     data-image="images/paint-clay.jpg">
                                 В корзину
@@ -353,18 +361,18 @@
                     <article class="product-card">
                         <img src="images/plaster.jpg" alt="Скульптурный гипс мелкого помола" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Гипс скульптурный (2 кг)" 
+                                data-favorite="Гипс скульптурный (2 кг, мелкий помол)" 
                                 data-price="200" 
                                 data-image="images/plaster.jpg" 
                                 aria-label="Добавить Гипс скульптурный в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Гипс скульптурный (2 кг)</h3>
+                        <h3 class="product-card__title">Гипс скульптурный (2 кг, мелкий помол)</h3>
                         <p class="product-card__description">Белый гипс мелкого помола. 2 кг, для барельефов и форм.</p>
                         <p class="product-card__price"> Цена: 200 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Гипс скульптурный (2 кг)" 
+                                    data-title="Гипс скульптурный (2 кг, мелкий помол)" 
                                     data-price="200" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="В наличии"
@@ -374,12 +382,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Гипс скульптурный (2 кг)">
+                                    data-title="Гипс скульптурный (2 кг, мелкий помол)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="plaster-2"
-                                    data-name="Гипс скульптурный (2 кг)"
+                                    data-name="Гипс скульптурный (2 кг, мелкий помол)"
                                     data-price="200"
                                     data-image="images/plaster.jpg">
                                 В корзину
@@ -392,18 +400,18 @@
                         <span class="product-card__badge" aria-hidden="true">Скидка</span>
                         <img src="images/wire-frame.jpg" alt="Проволочный каркас для скульптур" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Каркас для скульптур (10 шт.)" 
+                                data-favorite="Каркас для скульптур (10 шт., проволочный)" 
                                 data-price="300" 
                                 data-image="images/wire-frame.jpg" 
                                 aria-label="Добавить Каркас для скульптур в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Каркас для скульптур (10 шт.)</h3>
+                        <h3 class="product-card__title">Каркас для скульптур (10 шт., проволочный)</h3>
                         <p class="product-card__description">Проволочные каркасы для устойчивых фигур. 10 штук.</p>
                         <p class="product-card__price">Цена: 300 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Каркас для скульптур (10 шт.)" 
+                                    data-title="Каркас для скульптур (10 шт., проволочный)" 
                                     data-price="300" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="В наличии"
@@ -413,12 +421,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Каркас для скульптур (10 шт.)">
+                                    data-title="Каркас для скульптур (10 шт., проволочный)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="wire-frame-10"
-                                    data-name="Каркас для скульптур (10 шт.)"
+                                    data-name="Каркас для скульптур (10 шт., проволочный)"
                                     data-price="300"
                                     data-image="images/wire-frame.jpg">
                                 В корзину
@@ -430,18 +438,18 @@
                     <article class="product-card">
                         <img src="images/clay-tools.jpg" alt="Набор металлических инструментов для лепки" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Инструменты для лепки (6 шт., металл)" 
+                                data-favorite="Инструменты для лепки (6 шт., металл, петли и стеки)" 
                                 data-price="500" 
                                 data-image="images/clay-tools.jpg" 
                                 aria-label="Добавить Инструменты для лепки в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Инструменты для лепки (6 шт., металл)</h3>
+                        <h3 class="product-card__title">Инструменты для лепки (6 шт., металл, петли и стеки)</h3>
                         <p class="product-card__description">Металлические петли и стеки. 6 штук, прочные.</p>
                         <p class="product-card__price">Цена: 500 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Инструменты для лепки (6 шт., металл)" 
+                                    data-title="Инструменты для лепки (6 шт., металл, петли и стеки)" 
                                     data-price="500" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="В наличии"
@@ -451,12 +459,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Инструменты для лепки (6 шт., металл)">
+                                    data-title="Инструменты для лепки (6 шт., металл, петли и стеки)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="clay-tools-6"
-                                    data-name="Инструменты для лепки (6 шт., металл)"
+                                    data-name="Инструменты для лепки (6 шт., металл, петли и стеки)"
                                     data-price="500"
                                     data-image="images/clay-tools.jpg">
                                 В корзину
@@ -468,18 +476,18 @@
                     <article class="product-card">
                         <img src="images/air-clay.jpg" alt="Набор легкого самоотвердевающего пластилина" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Легкий самоотвердевающий пластилин (12 цветов)" 
+                                data-favorite="Пластилин самоотвердевающий (12 цветов, легкий)" 
                                 data-price="400" 
                                 data-image="images/air-clay.jpg" 
-                                aria-label="Добавить Легкий самоотвердевающий пластилин в избранное" 
+                                aria-label="Добавить Пластилин самоотвердевающий в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Легкий самоотвердевающий пластилин (12 цветов)</h3>
+                        <h3 class="product-card__title">Пластилин самоотвердевающий (12 цветов, легкий)</h3>
                         <p class="product-card__description">Мягкий, воздушный пластилин. 12 цветов, застывает на воздухе.</p>
                         <p class="product-card__price">Цена: 400 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Легкий самоотвердевающий пластилин (12 цветов)" 
+                                    data-title="Пластилин самоотвердевающий (12 цветов, легкий)" 
                                     data-price="400" 
                                     data-category="Лепка и скульптуры" 
                                     data-stock="В наличии"
@@ -489,12 +497,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Легкий самоотвердевающий пластилин (12 цветов)">
+                                    data-title="Пластилин самоотвердевающий (12 цветов, легкий)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="air-clay-12"
-                                    data-name="Легкий самоотвердевающий пластилин (12 цветов)"
+                                    data-name="Пластилин самоотвердевающий (12 цветов, легкий)"
                                     data-price="400"
                                     data-image="images/air-clay.jpg">
                                 В корзину
@@ -656,5 +664,8 @@
             </form>
         </div>
     </div>
+
+    <!-- Контейнер для уведомлений (тостов) -->
+    <div class="toast-container" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

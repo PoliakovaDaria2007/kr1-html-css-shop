@@ -1,9 +1,62 @@
 /**
  * ShopProject JS — полный комплект для стиля «Леонардо»
- * Включает: аккордеон, модальные окна, избранное, поиск, чат, анимации, корзину
+ * Включает: аккордеон, модальные окна, избранное, поиск, чат, анимации, корзину,
+ * тёмную тему, уведомления и функцию go.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  // ==========================================================
+  // 0. ТОСТЫ (УВЕДОМЛЕНИЯ) — ДОБАВЛЕНО
+  // ==========================================================
+  function showToast(message, type = 'success') {
+    let container = document.querySelector('.toast-container');
+    if (!container) {
+      container = document.createElement('div');
+      container.className = 'toast-container';
+      container.setAttribute('aria-live', 'polite');
+      document.body.appendChild(container);
+    }
+    const toast = document.createElement('div');
+    toast.className = `toast toast--${type}`;
+    toast.textContent = message;
+    container.appendChild(toast);
+    setTimeout(() => {
+      toast.classList.add('toast--hide');
+      setTimeout(() => toast.remove(), 300);
+    }, 2500);
+  }
+
+  // Делаем showToast доступной глобально (для других скриптов и onclick)
+  window.showToast = showToast;
+
+  // ==========================================================
+  // 0.1. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ — ДОБАВЛЕНО
+  // ==========================================================
+  (function initTheme() {
+    const THEME_KEY = 'leonardo_theme';
+    const toggle = document.getElementById('theme-toggle');
+    const saved = localStorage.getItem(THEME_KEY);
+
+    if (saved === 'dark') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        if (isDark) {
+          document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem(THEME_KEY, 'light');
+          showToast('Светлая тема включена', 'info');
+        } else {
+          document.documentElement.setAttribute('data-theme', 'dark');
+          localStorage.setItem(THEME_KEY, 'dark');
+          showToast('Тёмная тема включена', 'info');
+        }
+      });
+    }
+  })();
+
   // ==========================================================
   // 1. АККОРДЕОН
   // ==========================================================
@@ -41,7 +94,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const openOrderFromProductBtn = document.getElementById('open-order-from-product');
     const actionButtons = document.querySelectorAll('.product-card__button');
     let currentProductTitle = '';
-    let currentProductData = null; // ДОБАВЛЕНО: данные открытого товара
+    let currentProductData = null;
 
     actionButtons.forEach(button => {
       button.addEventListener('click', () => {
@@ -67,7 +120,6 @@ document.addEventListener('DOMContentLoaded', () => {
           }
 
           currentProductTitle = button.dataset.title || '';
-          // ДОБАВЛЕНО: сохраняем данные товара для кнопки «В корзину» в диалоге
           currentProductData = {
             id: button.dataset.id || ('product-' + currentProductTitle.replace(/\s+/g, '-').toLowerCase()),
             name: button.dataset.title || '',
@@ -115,12 +167,13 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    // ДОБАВЛЕНО: кнопка «В корзину» в диалоге товара
+    // Кнопка «В корзину» в диалоге товара
     const addToCartDialogBtn = document.getElementById('add-to-cart-dialog');
     if (addToCartDialogBtn) {
       addToCartDialogBtn.addEventListener('click', () => {
         if (!currentProductData) return;
         addToCart(currentProductData);
+        showToast(`«${currentProductData.name}» добавлен в корзину`, 'success');
         addToCartDialogBtn.textContent = 'Добавлено ✓';
         setTimeout(() => { addToCartDialogBtn.textContent = 'В корзину'; }, 1200);
       });
@@ -236,11 +289,13 @@ document.addEventListener('DOMContentLoaded', () => {
         btn.classList.add('is-favorite');
         btn.textContent = '♥';
         btn.setAttribute('aria-pressed', 'true');
+        showToast(`«${title}» добавлен в избранное`, 'info');
       } else {
         list.splice(index, 1);
         btn.classList.remove('is-favorite');
         btn.textContent = '♡';
         btn.setAttribute('aria-pressed', 'false');
+        showToast(`«${title}» удалён из избранного`, 'warning');
       }
 
       saveFavorites(list);
@@ -393,6 +448,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const items = getFavorites().filter(item => item.title !== title);
       localStorage.setItem(KEY, JSON.stringify(items));
       render();
+      showToast(`«${title}» удалён из избранного`, 'warning');
 
       const countEl = document.getElementById('favorites-count');
       if (countEl) countEl.textContent = items.length;
@@ -424,7 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
   checkReveal();
 
   // ==========================================================
-  // 9. КОРЗИНА — ОБЩИЕ ФУНКЦИИ (ДОБАВЛЕНО)
+  // 9. КОРЗИНА — ОБЩИЕ ФУНКЦИИ
   // ==========================================================
   const CART_KEY = 'cart';
 
@@ -456,6 +512,9 @@ document.addEventListener('DOMContentLoaded', () => {
     saveCart(cart);
   }
 
+  // Делаем addToCart глобальной, чтобы её можно было использовать в других местах
+  window.addToCart = addToCart;
+
   // Обновить счётчик корзины при загрузке на любой странице
   updateCartCount();
 
@@ -470,13 +529,14 @@ document.addEventListener('DOMContentLoaded', () => {
       image: btn.dataset.image || ''
     };
     addToCart(product);
+    showToast(`«${product.name}» добавлен в корзину`, 'success');
     const originalText = btn.textContent;
     btn.textContent = 'Добавлено ✓';
     setTimeout(() => { btn.textContent = originalText; }, 1200);
   });
 
   // ==========================================================
-  // 10. КОРЗИНА — СТРАНИЦА cart.html (ваш блок, без изменений)
+  // 10. КОРЗИНА — СТРАНИЦА cart.html
   // ==========================================================
   (function initCartPage() {
     const itemsEl = document.getElementById('cart-items');
@@ -540,6 +600,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (act === 'remove') {
         const idx = cart.indexOf(item);
         cart.splice(idx, 1);
+        showToast(`«${item.name}» удалён из корзины`, 'warning');
       }
 
       saveCart(cart);
@@ -549,6 +610,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('clear-cart')?.addEventListener('click', () => {
       saveCart([]);
       renderCart();
+      showToast('Корзина очищена', 'info');
     });
 
     document.getElementById('checkout')?.addEventListener('click', () => {
@@ -571,8 +633,45 @@ document.addEventListener('DOMContentLoaded', () => {
       checkoutForm.hidden = true;
       successEl.hidden = false;
       checkoutForm.reset();
+      showToast('Заказ успешно оформлен!', 'success');
     });
 
     renderCart();
   })();
 });
+
+// ==========================================================
+// 11. ФУНКЦИЯ go — ДОБАВЛЕНО (глобально, вне DOMContentLoaded)
+// ==========================================================
+
+/**
+ * go('#selector') — плавный скролл к элементу.
+ * go('https://...') — переход по URL.
+ * go('page.html') — переход на страницу.
+ * go(-1) — назад по истории.
+ * go(1) — вперёд по истории.
+ */
+window.go = function(target) {
+  if (typeof target === 'number') {
+    history.go(target);
+    return;
+  }
+  if (typeof target !== 'string') return;
+
+  // Если это URL (начинается с http, / или содержит .html)
+  if (/^(https?:\/\/|\/|[\w-]+\.html)/.test(target)) {
+    window.location.href = target;
+    return;
+  }
+
+  // Иначе — скролл к селектору
+  const el = document.querySelector(target);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (target.startsWith('#')) {
+      history.replaceState(null, '', target);
+    }
+  } else {
+    console.warn('go: элемент не найден:', target);
+  }
+};

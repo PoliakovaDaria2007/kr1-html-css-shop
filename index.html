@@ -59,6 +59,14 @@
             </form>
 
             <div class="site-header__actions">
+                <!-- Кнопка переключения темы -->
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Сменить тему">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
                 <a class="site-header__action" href="favorites.html" aria-label="Перейти в избранное" title="Избранное">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M12 21C12 21 4 13.5 4 8.5C4 5.42 6.42 3 9.5 3C11.24 3 12.91 3.81 14 5.08C15.09 3.81 16.76 3 18.5 3C21.58 3 24 5.42 24 8.5C24 13.5 16 21 16 21H12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -108,29 +116,36 @@
                     <span class="product-card__badge" aria-hidden="true">Хит</span>
                     <img src="images/paint.jpg" alt="Набор акварельных красок из 12 цветов" class="product-card__img">
                     <button class="product-card__favorite" 
-                            data-favorite="Акварельные краски «Леонардо» (12 цветов)" 
+                            data-favorite="Акварель художественная «Леонардо» (12 цветов, кюветы)" 
                             data-price="1200" 
                             data-image="images/paint.jpg" 
-                            aria-label="Добавить Акварельные краски в избранное" 
+                            aria-label="Добавить Акварель художественная в избранное" 
                             aria-pressed="false">♡</button>
-                    <h3 class="product-card__title">Акварельные краски «Леонардо» (12 цветов)</h3>
-                    <p class="product-card__description">Профессиональный набор акварели для художников. 12 ярких цветов, кисть в комплекте.</p>
+                    <h3 class="product-card__title">Акварель художественная «Леонардо» (12 цветов, кюветы)</h3>
+                    <p class="product-card__description">Профессиональная полусухая акварель в кюветах. Высокая концентрация пигмента, отличная размываемость. 12 базовых цветов, кисть в комплекте.</p>
                     <p class="product-card__price">Цена: 1200 руб.</p>
                     <div class="product-card__actions">
                         <button class="button button--secondary product-card__button" 
                                 data-action="details" 
-                                data-title="Акварельные краски «Леонардо» (12 цветов)" 
+                                data-title="Акварель художественная «Леонардо» (12 цветов, кюветы)" 
                                 data-price="1200" 
                                 data-category="Для художников" 
                                 data-stock="В наличии"
-                                data-desc="Профессиональный набор акварельных красок из 12 цветов. Обладают яркими пигментами, легко размываются водой и идеально подходят для работы на бумаге и холсте." 
+                                data-desc="Профессиональный набор полусухой акварели в кюветах из 12 цветов. Обладает высокой концентрацией пигмента, легко размывается водой и идеально подходит для работы на бумаге и холсте. В комплекте кисть." 
                                 data-image="images/paint.jpg">
                             Подробнее
                         </button>
                         <button class="button button--primary product-card__button" 
                                 data-action="order" 
-                                data-title="Акварельные краски «Леонардо» (12 цветов)">
+                                data-title="Акварель художественная «Леонардо» (12 цветов, кюветы)">
                             Заказать
+                        </button>
+                        <button class="button button--primary product-card__button add-to-cart"
+                                data-id="paint-12"
+                                data-name="Акварель художественная «Леонардо» (12 цветов, кюветы)"
+                                data-price="1200"
+                                data-image="images/paint.jpg">
+                            В корзину
                         </button>
                     </div>
                 </article>
@@ -139,29 +154,36 @@
                 <article class="product-card">
                     <img src="images/oil.jpg" alt="Набор масляных красок из 10 цветов" class="product-card__img">
                     <button class="product-card__favorite" 
-                            data-favorite="Масляные краски «Леонардо» (10 цветов)" 
+                            data-favorite="Масло художественное «Леонардо» (10 цветов, тубы)" 
                             data-price="2500" 
                             data-image="images/oil.jpg" 
-                            aria-label="Добавить Масляные краски в избранное" 
+                            aria-label="Добавить Масло художественное в избранное" 
                             aria-pressed="false">♡</button>
-                    <h3 class="product-card__title">Масляные краски «Леонардо» (10 цветов)</h3>
-                    <p class="product-card__description">Набор масляных красок для живописи на холсте. 10 насыщенных цветов, плотная текстура.</p>
+                    <h3 class="product-card__title">Масло художественное «Леонардо» (10 цветов, тубы)</h3>
+                    <p class="product-card__description">Набор масляных красок премиум-класса в тубах. Плотная, пастозная текстура. 10 насыщенных цветов, идеальных для холста.</p>
                     <p class="product-card__price">Цена: 2500 руб.</p>
                     <div class="product-card__actions">
                         <button class="button button--secondary product-card__button" 
                                 data-action="details" 
-                                data-title="Масляные краски «Леонардо» (10 цветов)" 
+                                data-title="Масло художественное «Леонардо» (10 цветов, тубы)" 
                                 data-price="2500" 
                                 data-category="Для художников" 
                                 data-stock="В наличии"
-                                data-desc="Набор масляных красок из 10 цветов. Плотная, насыщенная текстура, яркие цвета, которые долго сохнут, позволяя смешивать оттенки прямо на холсте." 
+                                data-desc="Набор масляных красок премиум-класса в тубах из 10 цветов. Обладает плотной, пастозной текстурой и яркими насыщенными цветами, которые долго сохнут, позволяя смешивать оттенки прямо на холсте." 
                                 data-image="images/oil.jpg">
                             Подробнее
                         </button>
                         <button class="button button--primary product-card__button" 
                                 data-action="order" 
-                                data-title="Масляные краски «Леонардо» (10 цветов)">
+                                data-title="Масло художественное «Леонардо» (10 цветов, тубы)">
                             Заказать
+                        </button>
+                        <button class="button button--primary product-card__button add-to-cart"
+                                data-id="oil-10"
+                                data-name="Масло художественное «Леонардо» (10 цветов, тубы)"
+                                data-price="2500"
+                                data-image="images/oil.jpg">
+                            В корзину
                         </button>
                     </div>
                 </article>
@@ -171,29 +193,36 @@
                     <span class="product-card__badge" aria-hidden="true">Скидка</span>
                     <img src="images/brushes.jpg" alt="Набор синтетических кистей для акрила" class="product-card__img">
                     <button class="product-card__favorite" 
-                            data-favorite="Кисти синтетические для акрила (набор 5 шт.)" 
+                            data-favorite="Кисти синтетические (набор 5 шт., для акрила и гуаши)" 
                             data-price="800" 
                             data-image="images/brushes.jpg" 
-                            aria-label="Добавить Кисти синтетика в избранное" 
+                            aria-label="Добавить Кисти синтетические в избранное" 
                             aria-pressed="false">♡</button>
-                    <h3 class="product-card__title">Кисти синтетические для акрила (набор 5 шт.)</h3>
-                    <p class="product-card__description">Набор из 5 кистей разной толщины. Синтетический ворс, подходит для акрила и гуаши.</p>
+                    <h3 class="product-card__title">Кисти синтетические (набор 5 шт., для акрила и гуаши)</h3>
+                    <p class="product-card__description">Профессиональный набор из 5 кистей разной толщины. Упругий синтетический ворс, устойчивый к агрессивным средам.</p>
                     <p class="product-card__price">Цена: 800 руб.</p>
                     <div class="product-card__actions">
                         <button class="button button--secondary product-card__button" 
                                 data-action="details" 
-                                data-title="Кисти синтетические для акрила (набор 5 шт.)" 
+                                data-title="Кисти синтетические (набор 5 шт., для акрила и гуаши)" 
                                 data-price="800" 
                                 data-category="Для художников" 
                                 data-stock="Осталось мало"
-                                data-desc="Набор из 5 кистей разной толщины с синтетическим ворсом. Отлично держат форму, не теряют волоски и подходят для работы с акрилом, гуашью и темперой." 
+                                data-desc="Профессиональный набор из 5 кистей разной толщины с синтетическим ворсом. Отлично держат форму, не теряют волоски и подходят для работы с акрилом, гуашью и темперой." 
                                 data-image="images/brushes.jpg">
                             Подробнее
                         </button>
                         <button class="button button--primary product-card__button" 
                                 data-action="order" 
-                                data-title="Кисти синтетические для акрила (набор 5 шт.)">
+                                data-title="Кисти синтетические (набор 5 шт., для акрила и гуаши)">
                             Заказать
+                        </button>
+                        <button class="button button--primary product-card__button add-to-cart"
+                                data-id="brushes-5"
+                                data-name="Кисти синтетические (набор 5 шт., для акрила и гуаши)"
+                                data-price="800"
+                                data-image="images/brushes.jpg">
+                            В корзину
                         </button>
                     </div>
                 </article>
@@ -208,7 +237,8 @@
             <p>Наша команда тщательно отбирает каждый товар, чтобы вы могли быть уверены в его качестве. Присоединяйтесь к нашему сообществу творческих людей!</p>
             <a href="about_us.html" class="button button--secondary">Узнать больше о нас</a>
         </section>
-                <!-- НОВАЯ СЕКЦИЯ 1: Философия -->
+        
+        <!-- НОВАЯ СЕКЦИЯ 1: Философия -->
         <section class="section" aria-labelledby="philosophy-title">
             <h2 id="philosophy-title">Наша философия</h2>
             <p>
@@ -248,36 +278,36 @@
         </section>
 
         <!-- НОВАЯ СЕКЦИЯ 3: Популярные категории -->
-        <section class="section" aria-labelledby="popular-title">
-            <h2 id="popular-title">С чего начать?</h2>
+        <section class="section" aria-labelledby="popular-cat-title">
+            <h2 id="popular-cat-title">С чего начать?</h2>
             <p>Выбирайте направление, которое вам по душе, и мы поможем с материалами.</p>
-<div class="folders-grid" style="margin-top: 24px;">
-    <a href="categories-arts.html" class="folder-card">
-        <div class="folder-card__cover folder-card__cover--artists">
-            <img src="images/catalog-arts.jpg" alt="Товары для художников" class="folder-card__img">
-            <span class="folder-card__label">Хиты продаж</span>
-        </div>
-        <h3 class="folder-card__title">Для художников</h3>
-        <p class="folder-card__desc">Краски, кисти, холсты и мольберты для живописи.</p>
-    </a>
-    <a href="categories-knit.html" class="folder-card">
-        <div class="folder-card__cover folder-card__cover--knitting">
-            <img src="images/catalog-knit.jpg" alt="Товары для вязания" class="folder-card__img">
-            <span class="folder-card__label">Тепло и уют</span>
-        </div>
-        <h3 class="folder-card__title">Вязание</h3>
-        <p class="folder-card__desc">Пряжа, спицы, крючки и аксессуары для создания уюта.</p>
-    </a>
-    <a href="categories-modeling.html" class="folder-card">
-        <div class="folder-card__cover folder-card__cover--modeling">
-            <img src="images/catalog-modeling.jpg" alt="Товары для лепки" class="folder-card__img">
-            <span class="folder-card__label">Объём и форма</span>
-        </div>
-        <h3 class="folder-card__title">Лепка и скульптуры</h3>
-        <p class="folder-card__desc">Глина, пластилин, пластика и инструменты для скульпторов.</p>
-    </a>
-</div>
-</section>
+            <div class="folders-grid" style="margin-top: 24px;">
+                <a href="categories-arts.html" class="folder-card">
+                    <div class="folder-card__cover folder-card__cover--artists">
+                        <img src="images/catalog-arts.jpg" alt="Товары для художников" class="folder-card__img">
+                        <span class="folder-card__label">Хиты продаж</span>
+                    </div>
+                    <h3 class="folder-card__title">Для художников</h3>
+                    <p class="folder-card__desc">Краски, кисти, холсты и мольберты для живописи.</p>
+                </a>
+                <a href="categories-knit.html" class="folder-card">
+                    <div class="folder-card__cover folder-card__cover--knitting">
+                        <img src="images/catalog-knit.jpg" alt="Товары для вязания" class="folder-card__img">
+                        <span class="folder-card__label">Тепло и уют</span>
+                    </div>
+                    <h3 class="folder-card__title">Вязание</h3>
+                    <p class="folder-card__desc">Пряжа, спицы, крючки и аксессуары для создания уюта.</p>
+                </a>
+                <a href="categories-modeling.html" class="folder-card">
+                    <div class="folder-card__cover folder-card__cover--modeling">
+                        <img src="images/catalog-modeling.jpg" alt="Товары для лепки" class="folder-card__img">
+                        <span class="folder-card__label">Объём и форма</span>
+                    </div>
+                    <h3 class="folder-card__title">Лепка и скульптуры</h3>
+                    <p class="folder-card__desc">Глина, пластилин, пластика и инструменты для скульпторов.</p>
+                </a>
+            </div>
+        </section>
 
         <!-- НОВАЯ СЕКЦИЯ 4: Отзывы -->
         <section class="section" aria-labelledby="reviews-title">
@@ -407,6 +437,7 @@
         <div class="product-dialog__actions">
             <button class="button button--secondary" id="close-product-dialog">Закрыть</button>
             <button class="button button--primary" id="open-order-from-product">Заказать</button>
+            <button class="button button--primary" id="add-to-cart-dialog">В корзину</button>
             <button class="button button--secondary" id="add-to-favorite-dialog" aria-pressed="false">♡ В избранное</button>
         </div>
     </dialog>
@@ -470,5 +501,8 @@
             </form>
         </div>
     </div>
+
+    <!-- Контейнер для уведомлений (тостов) -->
+    <div class="toast-container" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>

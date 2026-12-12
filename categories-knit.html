@@ -29,7 +29,16 @@
                 Леонардо
             </a>
 
-            <!-- Глобальный поиск по сайту (заменяет поиск по категории) -->
+            <nav class="site-nav" aria-label="Основная навигация">
+                <ul class="site-nav__list">
+                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="about_us.html">О нас</a></li>
+                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+                </ul>
+            </nav>
+
+            <!-- Глобальный поиск по сайту -->
             <form class="site-search" role="search" action="catalog.html" method="get">
                 <label class="visually-hidden" for="site-search-input">Поиск по сайту</label>
                 <input
@@ -49,16 +58,15 @@
                 </button>
             </form>
 
-            <nav class="site-nav" aria-label="Основная навигация">
-                <ul class="site-nav__list">
-                    <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html" aria-current="page">Каталог</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="about_us.html">О нас</a></li>
-                    <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
-                </ul>
-            </nav>
-
             <div class="site-header__actions">
+                <!-- Кнопка переключения темы -->
+                <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Переключить тему" title="Сменить тему">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5" stroke="currentColor" stroke-width="2"/>
+                        <path d="M12 1V3M12 21V23M4.22 4.22L5.64 5.64M18.36 18.36L19.78 19.78M1 12H3M21 12H23M4.22 19.78L5.64 18.36M18.36 5.64L19.78 4.22" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                </button>
+
                 <a class="site-header__action" href="favorites.html" aria-label="Перейти в избранное" title="Избранное">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                         <path d="M12 21C12 21 4 13.5 4 8.5C4 5.42 6.42 3 9.5 3C11.24 3 12.91 3.81 14 5.08C15.09 3.81 16.76 3 18.5 3C21.58 3 24 5.42 24 8.5C24 13.5 16 21 16 21H12Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
@@ -123,18 +131,18 @@
                         <span class="product-card__badge" aria-hidden="true">Хит</span>
                         <img src="images/yarn.jpg" alt="Моток мериносовой пряжи" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Пряжа мериносовая (100% шерсть)" 
+                                data-favorite="Пряжа мериносовая (100% шерсть, 100 г / 200 м)" 
                                 data-price="450" 
                                 data-image="images/yarn.jpg" 
                                 aria-label="Добавить Пряжа мериносовая в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Пряжа мериносовая (100% шерсть)</h3>
+                        <h3 class="product-card__title">Пряжа мериносовая (100% шерсть, 100 г / 200 м)</h3>
                         <p class="product-card__description">Мягкая пряжа из шерсти мериноса. 100 г / 200 м, не колется.</p>
                         <p class="product-card__price">Цена: 450 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Пряжа мериносовая (100% шерсть)" 
+                                    data-title="Пряжа мериносовая (100% шерсть, 100 г / 200 м)" 
                                     data-price="450" 
                                     data-category="Вязание" 
                                     data-stock="В наличии"
@@ -144,12 +152,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Пряжа мериносовая (100% шерсть)">
+                                    data-title="Пряжа мериносовая (100% шерсть, 100 г / 200 м)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="yarn-merino"
-                                    data-name="Пряжа мериносовая (100% шерсть)"
+                                    data-name="Пряжа мериносовая (100% шерсть, 100 г / 200 м)"
                                     data-price="450"
                                     data-image="images/yarn.jpg">
                                 В корзину
@@ -161,33 +169,33 @@
                     <article class="product-card">
                         <img src="images/knitting-needles.jpg" alt="Набор бамбуковых чулочных спиц" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Спицы бамбуковые (набор 5 шт.)" 
+                                data-favorite="Спицы бамбуковые (набор 5 шт., чулочные)" 
                                 data-price="350" 
                                 data-image="images/knitting-needles.jpg" 
                                 aria-label="Добавить Спицы бамбуковые в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Спицы бамбуковые (набор 5 шт.)</h3>
+                        <h3 class="product-card__title">Спицы бамбуковые (набор 5 шт., чулочные)</h3>
                         <p class="product-card__description">Чулочные спицы из бамбука. 5 штук, гладкая поверхность.</p>
                         <p class="product-card__price">Цена: 350 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Спицы бамбуковые (набор 5 шт.)" 
+                                    data-title="Спицы бамбуковые (набор 5 шт., чулочные)" 
                                     data-price="350" 
                                     data-category="Вязание" 
                                     data-stock="В наличии"
-                                    data-desc="Набор из 5 чулочных спиц из качественного бамбука. Гладкая поверхность ensures легкое скольжение петель. Подходят для вязания носков, варежек и мелких деталей."
+                                    data-desc="Набор из 5 чулочных спиц из качественного бамбука. Гладкая поверхность обеспечивает легкое скольжение петель. Подходят для вязания носков, варежек и мелких деталей."
                                     data-image="images/knitting-needles.jpg">
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Спицы бамбуковые (набор 5 шт.)">
+                                    data-title="Спицы бамбуковые (набор 5 шт., чулочные)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="knitting-needles-bamboo"
-                                    data-name="Спицы бамбуковые (набор 5 шт.)"
+                                    data-name="Спицы бамбуковые (набор 5 шт., чулочные)"
                                     data-price="350"
                                     data-image="images/knitting-needles.jpg">
                                 В корзину
@@ -200,18 +208,18 @@
                         <span class="product-card__badge" aria-hidden="true">Скидка</span>
                         <img src="images/crochet.jpg" alt="Эргономичный крючок для вязания" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Крючок для вязания (4 мм)" 
+                                data-favorite="Крючок для вязания (4 мм, эргономичная ручка)" 
                                 data-price="150" 
                                 data-image="images/crochet.jpg" 
                                 aria-label="Добавить Крючок для вязания в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Крючок для вязания (4 мм)</h3>
+                        <h3 class="product-card__title">Крючок для вязания (4 мм, эргономичная ручка)</h3>
                         <p class="product-card__description">Эргономичная силиконовая ручка. Размер 4 мм.</p>
                         <p class="product-card__price">Цена: 150 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Крючок для вязания (4 мм)" 
+                                    data-title="Крючок для вязания (4 мм, эргономичная ручка)" 
                                     data-price="150" 
                                     data-category="Вязание" 
                                     data-stock="Осталось мало"
@@ -221,12 +229,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Крючок для вязания (4 мм)">
+                                    data-title="Крючок для вязания (4 мм, эргономичная ручка)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="crochet-4mm"
-                                    data-name="Крючок для вязания (4 мм)"
+                                    data-name="Крючок для вязания (4 мм, эргономичная ручка)"
                                     data-price="150"
                                     data-image="images/crochet.jpg">
                                 В корзину
@@ -238,18 +246,18 @@
                     <article class="product-card">
                         <img src="images/alpaca.jpg" alt="Моток пряжи из альпаки" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Пряжа альпака (50% альпака)" 
+                                data-favorite="Пряжа альпака (50% альпака, 50% акрил)" 
                                 data-price="800" 
                                 data-image="images/alpaca.jpg" 
                                 aria-label="Добавить Пряжа альпака в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Пряжа альпака (50% альпака)</h3>
+                        <h3 class="product-card__title">Пряжа альпака (50% альпака, 50% акрил)</h3>
                         <p class="product-card__description">Роскошная пряжа с пухом альпаки. 50% альпака, 50% акрил.</p>
                         <p class="product-card__price">Цена: 800 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Пряжа альпака (50% альпака)" 
+                                    data-title="Пряжа альпака (50% альпака, 50% акрил)" 
                                     data-price="800" 
                                     data-category="Вязание" 
                                     data-stock="В наличии"
@@ -259,12 +267,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Пряжа альпака (50% альпака)">
+                                    data-title="Пряжа альпака (50% альпака, 50% акрил)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="alpaca-yarn"
-                                    data-name="Пряжа альпака (50% альпака)"
+                                    data-name="Пряжа альпака (50% альпака, 50% акрил)"
                                     data-price="800"
                                     data-image="images/alpaca.jpg">
                                 В корзину
@@ -276,33 +284,33 @@
                     <article class="product-card">
                         <img src="images/circular-needles.jpg" alt="Круговые спицы из стали" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Спицы круговые (80 см, 3.5 мм)" 
+                                data-favorite="Спицы круговые (80 см, 3.5 мм, сталь)" 
                                 data-price="550" 
                                 data-image="images/circular-needles.jpg" 
                                 aria-label="Добавить Спицы круговые в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Спицы круговые (80 см, 3.5 мм)</h3>
+                        <h3 class="product-card__title">Спицы круговые (80 см, 3.5 мм, сталь)</h3>
                         <p class="product-card__description">Стальные спицы с гибким тросиком 80 см. Размер 3.5 мм.</p>
                         <p class="product-card__price">Цена: 550 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Спицы круговые (80 см, 3.5 мм)" 
+                                    data-title="Спицы круговые (80 см, 3.5 мм, сталь)" 
                                     data-price="550" 
                                     data-category="Вязание" 
                                     data-stock="В наличии"
-                                    data-desc="Круговые спицы из нержавеющей стали с гибким тросиком длиной 80 см. Плавное соединение ensures легкое скольжение петель. Подходят для вязания крупных изделий по кругу."
+                                    data-desc="Круговые спицы из нержавеющей стали с гибким тросиком длиной 80 см. Плавное соединение обеспечивает легкое скольжение петель. Подходят для вязания крупных изделий по кругу."
                                     data-image="images/circular-needles.jpg">
                                 Подробнее
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Спицы круговые (80 см, 3.5 мм)">
+                                    data-title="Спицы круговые (80 см, 3.5 мм, сталь)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="circular-needles-80"
-                                    data-name="Спицы круговые (80 см, 3.5 мм)"
+                                    data-name="Спицы круговые (80 см, 3.5 мм, сталь)"
                                     data-price="550"
                                     data-image="images/circular-needles.jpg">
                                 В корзину
@@ -315,18 +323,18 @@
                         <span class="product-card__badge" aria-hidden="true">Новинка</span>
                         <img src="images/mohair.jpg" alt="Моток пушистой пряжи мохер" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Пряжа мохер (70% мохер)" 
+                                data-favorite="Пряжа мохер (70% мохер, 30% нейлон)" 
                                 data-price="600" 
                                 data-image="images/mohair.jpg" 
                                 aria-label="Добавить Пряжа мохер в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Пряжа мохер (70% мохер)</h3>
+                        <h3 class="product-card__title">Пряжа мохер (70% мохер, 30% нейлон)</h3>
                         <p class="product-card__description">Воздушная пушистая пряжа. 70% мохер, 30% нейлон.</p>
                         <p class="product-card__price">Цена: 600 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Пряжа мохер (70% мохер)" 
+                                    data-title="Пряжа мохер (70% мохер, 30% нейлон)" 
                                     data-price="600" 
                                     data-category="Вязание" 
                                     data-stock="В наличии"
@@ -336,12 +344,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Пряжа мохер (70% мохер)">
+                                    data-title="Пряжа мохер (70% мохер, 30% нейлон)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="mohair-yarn"
-                                    data-name="Пряжа мохер (70% мохер)"
+                                    data-name="Пряжа мохер (70% мохер, 30% нейлон)"
                                     data-price="600"
                                     data-image="images/mohair.jpg">
                                 В корзину
@@ -353,18 +361,18 @@
                     <article class="product-card">
                         <img src="images/markers-knit.jpg" alt="Набор пластиковых маркеров для вязания" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Маркеры для вязания (20 шт.)" 
+                                data-favorite="Маркеры для вязания (20 шт., пластик)" 
                                 data-price="200" 
                                 data-image="images/markers-knit.jpg" 
                                 aria-label="Добавить Маркеры для вязания в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Маркеры для вязания (20 шт.)</h3>
+                        <h3 class="product-card__title">Маркеры для вязания (20 шт., пластик)</h3>
                         <p class="product-card__description">Пластиковые маркеры, 20 штук. Яркие цвета, хорошо видны.</p>
                         <p class="product-card__price"> Цена: 200 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Маркеры для вязания (20 шт.)" 
+                                    data-title="Маркеры для вязания (20 шт., пластик)" 
                                     data-price="200" 
                                     data-category="Вязание" 
                                     data-stock="В наличии"
@@ -374,12 +382,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Маркеры для вязания (20 шт.)">
+                                    data-title="Маркеры для вязания (20 шт., пластик)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="markers-knit-20"
-                                    data-name="Маркеры для вязания (20 шт.)"
+                                    data-name="Маркеры для вязания (20 шт., пластик)"
                                     data-price="200"
                                     data-image="images/markers-knit.jpg">
                                 В корзину
@@ -392,18 +400,18 @@
                         <span class="product-card__badge" aria-hidden="true">Скидка</span>
                         <img src="images/cotton-yarn.jpg" alt="Моток хлопковой пряжи" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Пряжа хлопковая (100% хлопок)" 
+                                data-favorite="Пряжа хлопковая (100% хлопок, 50 г / 160 м)" 
                                 data-price="300" 
                                 data-image="images/cotton-yarn.jpg" 
                                 aria-label="Добавить Пряжа хлопковая в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Пряжа хлопковая (100% хлопок)</h3>
+                        <h3 class="product-card__title">Пряжа хлопковая (100% хлопок, 50 г / 160 м)</h3>
                         <p class="product-card__description">Чистая хлопковая пряжа. 50 г / 160 м, гипоаллергенна.</p>
                         <p class="product-card__price">Цена: 300 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Пряжа хлопковая (100% хлопок)" 
+                                    data-title="Пряжа хлопковая (100% хлопок, 50 г / 160 м)" 
                                     data-price="300" 
                                     data-category="Вязание" 
                                     data-stock="В наличии"
@@ -413,12 +421,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Пряжа хлопковая (100% хлопок)">
+                                    data-title="Пряжа хлопковая (100% хлопок, 50 г / 160 м)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="cotton-yarn"
-                                    data-name="Пряжа хлопковая (100% хлопок)"
+                                    data-name="Пряжа хлопковая (100% хлопок, 50 г / 160 м)"
                                     data-price="300"
                                     data-image="images/cotton-yarn.jpg">
                                 В корзину
@@ -430,18 +438,18 @@
                     <article class="product-card">
                         <img src="images/hooks-set.jpg" alt="Набор алюминиевых крючков в чехле" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Набор крючков (9 шт., с чехлом)" 
+                                data-favorite="Набор крючков (9 шт., алюминий, с чехлом)" 
                                 data-price="700" 
                                 data-image="images/hooks-set.jpg" 
                                 aria-label="Добавить Набор крючков в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Набор крючков (9 шт., с чехлом)</h3>
+                        <h3 class="product-card__title">Набор крючков (9 шт., алюминий, с чехлом)</h3>
                         <p class="product-card__description">Алюминиевые крючки разных размеров. 9 штук, тканевый чехол.</p>
                         <p class="product-card__price">Цена: 700 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Набор крючков (9 шт., с чехлом)" 
+                                    data-title="Набор крючков (9 шт., алюминий, с чехлом)" 
                                     data-price="700" 
                                     data-category="Вязание" 
                                     data-stock="В наличии"
@@ -451,12 +459,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Набор крючков (9 шт., с чехлом)">
+                                    data-title="Набор крючков (9 шт., алюминий, с чехлом)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="hooks-set-9"
-                                    data-name="Набор крючков (9 шт., с чехлом)"
+                                    data-name="Набор крючков (9 шт., алюминий, с чехлом)"
                                     data-price="700"
                                     data-image="images/hooks-set.jpg">
                                 В корзину
@@ -468,18 +476,18 @@
                     <article class="product-card">
                         <img src="images/angora.jpg" alt="Моток ангоровой пряжи" class="product-card__img">
                         <button class="product-card__favorite" 
-                                data-favorite="Пряжа ангоровая (40% ангора)" 
+                                data-favorite="Пряжа ангоровая (40% ангора, 60% акрил)" 
                                 data-price="550" 
                                 data-image="images/angora.jpg" 
                                 aria-label="Добавить Пряжа ангоровая в избранное" 
                                 aria-pressed="false">♡</button>
-                        <h3 class="product-card__title">Пряжа ангоровая (40% ангора)</h3>
+                        <h3 class="product-card__title">Пряжа ангоровая (40% ангора, 60% акрил)</h3>
                         <p class="product-card__description">Мягкая пушистая пряжа. 40% ангора, 60% акрил, длинный ворс.</p>
                         <p class="product-card__price">Цена: 550 руб.</p>
                         <div class="product-card__actions">
                             <button class="button button--secondary product-card__button" 
                                     data-action="details" 
-                                    data-title="Пряжа ангоровая (40% ангора)" 
+                                    data-title="Пряжа ангоровая (40% ангора, 60% акрил)" 
                                     data-price="550" 
                                     data-category="Вязание" 
                                     data-stock="В наличии"
@@ -489,12 +497,12 @@
                             </button>
                             <button class="button button--primary product-card__button" 
                                     data-action="order" 
-                                    data-title="Пряжа ангоровая (40% ангора)">
+                                    data-title="Пряжа ангоровая (40% ангора, 60% акрил)">
                                 Заказать
                             </button>
                             <button class="button button--primary product-card__button add-to-cart"
                                     data-id="angora-yarn"
-                                    data-name="Пряжа ангоровая (40% ангора)"
+                                    data-name="Пряжа ангоровая (40% ангора, 60% акрил)"
                                     data-price="550"
                                     data-image="images/angora.jpg">
                                 В корзину
@@ -656,5 +664,8 @@
             </form>
         </div>
     </div>
+
+    <!-- Контейнер для уведомлений (тостов) -->
+    <div class="toast-container" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
