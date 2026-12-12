@@ -85,7 +85,7 @@ a:focus-visible {
 
 /* -------- Шапка и меню -------- */
 
-/* ===== Шапка: всё в одну строку ===== */
+/* ===== Шапка: всё в одну строку, одинаковые отступы ===== */
 .site-header {
   background-color: var(--color-primary);
   color: var(--color-white);
@@ -102,8 +102,8 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-sm);          /* ИЗМЕНЕНО: было var(--space-md) */
-  flex-wrap: nowrap;             /* ДОБАВЛЕНО: не переносим блоки шапки */
+  gap: var(--space-lg);          /* одинаковый отступ между всеми блоками */
+  flex-wrap: nowrap;
 }
 
 .site-header__logo {
@@ -115,37 +115,37 @@ a:focus-visible {
   text-decoration: none;
   font-size: 1.2rem;
   flex-shrink: 0;
-  white-space: nowrap;           /* ДОБАВЛЕНО: «Леонардо» не переносится */
+  white-space: nowrap;
 }
 
 .site-nav {
-  flex-shrink: 0;                /* ИЗМЕНЕНО: меню не сжимается */
+  flex: 0 0 auto;                /* меню по размеру содержимого */
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;   /* прижимаем к логотипу */
 }
 
 .site-nav__list {
   display: flex;
   align-items: center;
-  gap: var(--space-sm);          /* ИЗМЕНЕНО: было var(--space-md) */
+  gap: var(--space-sm);
   padding: 0;
   margin: 0;
   list-style: none;
-  flex-wrap: nowrap;             /* ДОБАВЛЕНО: пункты меню в одну строку */
+  flex-wrap: nowrap;
 }
 
 .site-nav__item {
-  flex-shrink: 0;                /* ДОБАВЛЕНО: пункты не сжимаются */
+  flex-shrink: 0;
 }
 
 .site-nav__link {
   display: inline-block;
-  padding: var(--space-sm) var(--space-sm); /* ИЗМЕНЕНО: чуть уже */
+  padding: var(--space-sm) var(--space-sm);
   color: var(--color-white);
   text-decoration: none;
   border-radius: var(--radius-sm);
   transition: background-color 0.2s ease, color 0.2s ease;
-  white-space: nowrap;           /* ДОБАВЛЕНО: текст не переносится */
+  white-space: nowrap;
 }
 
 .site-nav__link:hover {
@@ -162,6 +162,95 @@ a:focus-visible {
 .site-nav__link--active {
   color: var(--color-white);
   background-color: var(--color-primary-dark);
+}
+
+/* ===== Поиск (перенесён сюда, рядом с меню) ===== */
+.site-search {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1 1 auto;                /* растягивается, но не больше max-width */
+  max-width: 320px;
+  margin: 0;
+  justify-content: flex-end;     /* поле ввода ближе к иконкам */
+}
+
+.site-search__input {
+  flex: 1;
+  padding: 8px 12px;
+  border: 1px solid var(--color-border, #ccc);
+  border-radius: 6px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  white-space: nowrap;
+}
+
+.site-search__input:focus {
+  border-color: var(--color-primary, #333);
+}
+
+.site-search__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: var(--color-primary, #333);
+  color: #fff;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  flex-shrink: 0;
+}
+
+.site-search__button:hover {
+  opacity: 0.85;
+}
+
+/* ===== Иконки действий (тоже рядом) ===== */
+.site-header__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-header__action {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-white);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.site-header__action:hover {
+  color: var(--color-gold);
+}
+
+.site-header__action svg {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+.site-header__action-count {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 9px;
+  background: #e53935;
+  color: #fff;
+  font-size: 11px;
+  line-height: 18px;
+  text-align: center;
+  font-weight: bold;
 }
 
 /* -------- Кнопки -------- */
@@ -871,91 +960,6 @@ footer.site-footer {
   padding: 16px;
 }
 
-.site-search {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex: 0 1 240px;               /* ИЗМЕНЕНО: было flex: 1; max-width: 360px; */
-  max-width: 240px;
-  margin: 0;                     /* ИЗМЕНЕНО: было 0 var(--space-md) */
-}
-
-.site-search__input {
-  flex: 1;
-  padding: 8px 12px;
-  border: 1px solid var(--color-border, #ccc);
-  border-radius: 6px;
-  font-size: 14px;
-  outline: none;
-  transition: border-color 0.2s;
-  white-space: nowrap;           /* ДОБАВЛЕНО: placeholder не переносится */
-}
-
-.site-search__input:focus {
-  border-color: var(--color-primary, #333);
-}
-
-.site-search__button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px 10px;
-  border: none;
-  border-radius: 6px;
-  background: var(--color-primary, #333);
-  color: #fff;
-  cursor: pointer;
-  transition: opacity 0.2s;
-}
-
-.site-search__button:hover {
-  opacity: 0.85;
-}
-
-.site-header__actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;                     /* ИЗМЕНЕНО: было 20px */
-  flex-shrink: 0;
-  white-space: nowrap;           /* ДОБАВЛЕНО */
-}
-
-.site-header__action {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-white);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.site-header__action:hover {
-  color: var(--color-gold);
-}
-
-.site-header__action svg {
-  width: 28px;
-  height: 28px;
-  display: block;
-}
-
-.site-header__action-count {
-  position: absolute;
-  top: -6px;
-  right: -8px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 4px;
-  border-radius: 9px;
-  background: #e53935;
-  color: #fff;
-  font-size: 11px;
-  line-height: 18px;
-  text-align: center;
-  font-weight: bold;
-}
-
 .chat-widget {
   position: fixed;
   left: 24px;
@@ -1514,6 +1518,7 @@ button:focus:not(:focus-visible) {
     max-height: none;
   }
 }
+
 /* =========================================
    СТРАНИЦА КОНТАКТОВ (Карта и Текст)
    ========================================= */
