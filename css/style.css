@@ -1779,3 +1779,85 @@ button:focus:not(:focus-visible) {
     flex: 1 1 45%;
   }
 }
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ: 2 КОЛОНКИ ДЛЯ КАТЕГОРИЙ
+   ========================================= */
+@media (max-width: 768px) {
+  .folders-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .folder-card {
+    padding: 0;
+  }
+  .folder-card__cover {
+    height: 110px;
+  }
+  .folder-card__title {
+    font-size: 0.95rem;
+    margin: 6px 8px 0;
+  }
+  .folder-card__desc {
+    font-size: 0.8rem;
+    margin: 0 8px 8px;
+  }
+  .folder-card__label {
+    font-size: 11px;
+    padding: 2px 6px;
+  }
+}
+
+@media (max-width: 480px) {
+  .folders-grid {
+    gap: 8px;
+  }
+  .folder-card__cover {
+    height: 90px;
+  }
+  .folder-card__title {
+    font-size: 0.85rem;
+  }
+  .folder-card__desc {
+    font-size: 0.75rem;
+  }
+}
+/* =========================================
+   ОТСТУПЫ ДЛЯ ТЕКСТА НА ВНУТРЕННИХ СТРАНИЦАХ
+   ========================================= */
+@media (max-width: 768px) {
+  /* Отступы для обычных секций */
+  .inner-page .section {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Отступы для блоков «О нас», «Миссия» и подобных */
+  .inner-page .about-preview {
+    margin-left: 16px;
+    margin-right: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Отступы для hero-блоков (приветствие на главной и др.) */
+  .hero {
+    margin-left: 16px;
+    margin-right: 16px;
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Заголовки h1/h2 внутри секций — тоже с отступами */
+  .inner-page .section h2 {
+    padding-left: 0; /* отступы уже заданы у секции */
+  }
+
+  /* Текст внутри секций */
+  .inner-page .section p,
+  .inner-page .section ul,
+  .inner-page .section ol {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
