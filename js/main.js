@@ -641,7 +641,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ==========================================================
-// 11. ФУНКЦИЯ go — ДОБАВЛЕНО (глобально, вне DOMContentLoaded)
+// 11. НАВИГАЦИОННЫЕ ФУНКЦИИ — ДОБАВЛЕНО
 // ==========================================================
 
 /**
@@ -674,4 +674,13 @@ window.go = function(target) {
   } else {
     console.warn('go: элемент не найден:', target);
   }
+};
+
+/**
+ * scrollTop() — плавно прокручивает страницу наверх.
+ * Можно использовать в onclick или из других скриптов:
+ * <button onclick="scrollTop()">Наверх</button>
+ */
+window.scrollTop = function() {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
 };

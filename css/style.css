@@ -1715,3 +1715,67 @@ button:focus:not(:focus-visible) {
     width: 100%;
   }
 }
+/* =========================================
+   МОБИЛЬНАЯ ВЕРСИЯ: 2 КОЛОНКИ ТОВАРОВ И ФУТЕР
+   ========================================= */
+@media (max-width: 768px) {
+  /* --- Карточки товаров: 2 в ряд --- */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .product-card {
+    padding: 10px;
+  }
+  .product-card__img {
+    height: 110px;
+  }
+  .product-card__title {
+    font-size: 0.95rem;
+    line-height: 1.3;
+  }
+  .product-card__description {
+    font-size: 0.8rem;
+  }
+  .product-card__price {
+    font-size: 0.95rem;
+  }
+  /* Кнопки внутри карточки — в столбик, чтобы не сжимались */
+  .product-card__actions {
+    flex-direction: column;
+    gap: 6px;
+  }
+  .product-card__button {
+    font-size: 12px;
+    padding: 6px;
+  }
+
+  /* --- Футер: иконки слева от текста --- */
+  .site-footer__contacts {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .contact-item {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: left;
+    gap: 8px;
+    margin-bottom: var(--space-sm);
+  }
+  .contact-item svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .contact-item > div {
+    text-align: left;
+  }
+  /* Колонки «Навигация» и «Контакты» — рядом, а не друг под другом */
+  .site-footer__nav {
+    flex: 1 1 45%;
+    text-align: left;
+  }
+  .site-footer__contacts {
+    flex: 1 1 45%;
+  }
+}
