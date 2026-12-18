@@ -15,6 +15,12 @@
     
     <!-- Стили и скрипты -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- React, ReactDOM и Babel (CDN) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js" defer></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" defer></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js" defer></script>
+
     <script src="js/main.js" defer></script>
 </head>
 <body class="inner-page">
@@ -103,6 +109,9 @@
         <section class="section" aria-labelledby="account-title">
             <h2 id="account-title">Личный кабинет</h2>
             <p>Здесь будет информация о вашем профиле и заказах.</p>
+
+            <!-- React-форма профиля (монтируется из main.js) -->
+            <div id="account-root"></div>
 
             <div class="account-grid">
                 <article class="account-card">

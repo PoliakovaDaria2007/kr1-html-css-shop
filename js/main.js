@@ -1,65 +1,31 @@
 /**
- * ShopProject JS — полный комплект для стиля «Леонардо»
- * Включает: аккордеон, модальные окна, избранное, поиск, чат, анимации, корзину,
- * тёмную тему, уведомления и функцию go.
+ * main.js — React-версия фич для сайта «Леонардо»
+ * Фичи: тема, тосты, корзина, избранное, чат, личный кабинет, анимация.
+ * Аккордеон, модалки, форма заказа и go остаются на ванильном JS.
+ *
+ * React 18 + ReactDOM 18 + Babel подключаются в <head> HTML-страниц.
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   // ==========================================================
-  // 0. ТОСТЫ (УВЕДОМЛЕНИЯ) — ДОБАВЛЕНО
+  // 0. ЗАГРУЗКА REACT / REACTDOM / BABEL (fallback, если не в <head>)
   // ==========================================================
-  function showToast(message, type = 'success') {
-    let container = document.querySelector('.toast-container');
-    if (!container) {
-      container = document.createElement('div');
-      container.className = 'toast-container';
-      container.setAttribute('aria-live', 'polite');
-      document.body.appendChild(container);
-    }
-    const toast = document.createElement('div');
-    toast.className = `toast toast--${type}`;
-    toast.textContent = message;
-    container.appendChild(toast);
-    setTimeout(() => {
-      toast.classList.add('toast--hide');
-      setTimeout(() => toast.remove(), 300);
-    }, 2500);
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`script[src="${src}"]`)) return resolve();
+      const s = document.createElement('script');
+      s.src = src;
+      s.crossOrigin = 'anonymous';
+      s.onload = resolve;
+      s.onerror = reject;
+      document.head.appendChild(s);
+    });
   }
 
-  // Делаем showToast доступной глобально (для других скриптов и onclick)
-  window.showToast = showToast;
-
   // ==========================================================
-  // 0.1. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ — ДОБАВЛЕНО
+  // 1. ВАНИЛЬНЫЕ ФИЧИ: аккордеон, модалки, форма заказа, go
   // ==========================================================
-  (function initTheme() {
-    const THEME_KEY = 'leonardo_theme';
-    const toggle = document.getElementById('theme-toggle');
-    const saved = localStorage.getItem(THEME_KEY);
-
-    if (saved === 'dark') {
-      document.documentElement.setAttribute('data-theme', 'dark');
-    }
-
-    if (toggle) {
-      toggle.addEventListener('click', () => {
-        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        if (isDark) {
-          document.documentElement.removeAttribute('data-theme');
-          localStorage.setItem(THEME_KEY, 'light');
-          showToast('Светлая тема включена', 'info');
-        } else {
-          document.documentElement.setAttribute('data-theme', 'dark');
-          localStorage.setItem(THEME_KEY, 'dark');
-          showToast('Тёмная тема включена', 'info');
-        }
-      });
-    }
-  })();
-
-  // ==========================================================
-  // 1. АККОРДЕОН
-  // ==========================================================
+  // --- Аккордеон ---
   const accordions = document.querySelectorAll('.accordion');
   accordions.forEach(accordion => {
     const headers = accordion.querySelectorAll('.accordion__header');
@@ -67,13 +33,11 @@ document.addEventListener('DOMContentLoaded', () => {
       header.addEventListener('click', () => {
         const item = header.closest('.accordion__item');
         const isOpen = item.classList.contains('open');
-
         accordion.querySelectorAll('.accordion__item').forEach(el => {
           el.classList.remove('open');
           el.querySelector('.accordion__content').style.maxHeight = null;
           el.querySelector('.accordion__header').setAttribute('aria-expanded', 'false');
         });
-
         if (!isOpen) {
           item.classList.add('open');
           const content = item.querySelector('.accordion__content');
@@ -84,51 +48,34 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ==========================================================
-  // 2. МОДАЛЬНОЕ ОКНО С ПОДРОБНОСТЯМИ О ТОВАРЕ
-  // ==========================================================
+  // --- Модалка товара ---
   const productDialog = document.getElementById('product-dialog');
-
   if (productDialog) {
     const closeProductBtn = document.getElementById('close-product-dialog');
     const openOrderFromProductBtn = document.getElementById('open-order-from-product');
     const actionButtons = document.querySelectorAll('.product-card__button');
     let currentProductTitle = '';
-    let currentProductData = null;
 
     actionButtons.forEach(button => {
       button.addEventListener('click', () => {
-        const action = button.dataset.action;
-
-        if (action === 'details') {
+        if (button.dataset.action === 'details') {
           const titleEl = document.getElementById('product-title');
           const priceEl = document.getElementById('product-price');
           const descEl = document.getElementById('product-desc');
           const imgEl = document.getElementById('product-image');
           const catEl = document.getElementById('product-category');
           const stockEl = document.getElementById('product-stock');
-
           if (titleEl) titleEl.textContent = button.dataset.title || '';
           if (priceEl) priceEl.textContent = button.dataset.price ? `${button.dataset.price} ₽` : '';
           if (descEl) descEl.textContent = button.dataset.desc || '';
           if (catEl) catEl.textContent = button.dataset.category || '—';
           if (stockEl) stockEl.textContent = button.dataset.stock || 'В наличии';
-
           if (imgEl) {
             imgEl.src = button.dataset.image || 'images/default.jpg';
             imgEl.alt = button.dataset.title ? `${button.dataset.title} — изображение товара` : 'Изображение товара';
           }
-
           currentProductTitle = button.dataset.title || '';
-          currentProductData = {
-            id: button.dataset.id || ('product-' + currentProductTitle.replace(/\s+/g, '-').toLowerCase()),
-            name: button.dataset.title || '',
-            price: Number(button.dataset.price || 0),
-            image: button.dataset.image || ''
-          };
-
           productDialog.showModal();
-
           setTimeout(() => {
             const firstFocusable = productDialog.querySelector('button, input, [tabindex]:not([tabindex="-1"])');
             if (firstFocusable) firstFocusable.focus();
@@ -136,551 +83,340 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     });
-
-    if (closeProductBtn) {
-      closeProductBtn.addEventListener('click', () => productDialog.close());
-    }
-
-    productDialog.addEventListener('click', (event) => {
-      if (event.target === productDialog) {
-        productDialog.close();
-      }
-    });
-
-    productDialog.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        productDialog.close();
-      }
-    });
-
+    if (closeProductBtn) closeProductBtn.addEventListener('click', () => productDialog.close());
+    productDialog.addEventListener('click', e => { if (e.target === productDialog) productDialog.close(); });
+    productDialog.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); productDialog.close(); } });
     if (openOrderFromProductBtn) {
       openOrderFromProductBtn.addEventListener('click', () => {
         productDialog.close();
         const orderDialogEl = document.getElementById('order-dialog');
         const selectedProductInput = document.getElementById('selected-product');
-
         if (orderDialogEl && selectedProductInput) {
           selectedProductInput.value = currentProductTitle;
           orderDialogEl.showModal();
         }
       });
     }
-
-    // Кнопка «В корзину» в диалоге товара
-    const addToCartDialogBtn = document.getElementById('add-to-cart-dialog');
-    if (addToCartDialogBtn) {
-      addToCartDialogBtn.addEventListener('click', () => {
-        if (!currentProductData) return;
-        addToCart(currentProductData);
-        showToast(`«${currentProductData.name}» добавлен в корзину`, 'success');
-        addToCartDialogBtn.textContent = 'Добавлено ✓';
-        setTimeout(() => { addToCartDialogBtn.textContent = 'В корзину'; }, 1200);
-      });
-    }
   }
 
-  // ==========================================================
-  // 3. ФОРМА ЗАКАЗА
-  // ==========================================================
+  // --- Форма заказа ---
   const orderDialog = document.getElementById('order-dialog');
   const orderForm = document.getElementById('order-form');
   const successMessage = document.getElementById('success-message');
-
   if (orderDialog && orderForm && successMessage) {
     const orderButtons = document.querySelectorAll('.product-card__button[data-action="order"]');
     const closeDialogButton = document.getElementById('close-order-dialog');
     const selectedProductInput = document.getElementById('selected-product');
-
     orderButtons.forEach(button => {
       button.addEventListener('click', () => {
-        if (selectedProductInput) {
-          selectedProductInput.value = button.dataset.title || '';
-        }
+        if (selectedProductInput) selectedProductInput.value = button.dataset.title || '';
         orderDialog.showModal();
-
         setTimeout(() => {
           const firstInput = orderDialog.querySelector('input[type="text"], input[type="tel"], textarea');
           if (firstInput) firstInput.focus();
         }, 100);
       });
     });
-
-    if (closeDialogButton) {
-      closeDialogButton.addEventListener('click', () => orderDialog.close());
-    }
-
-    orderForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-
+    if (closeDialogButton) closeDialogButton.addEventListener('click', () => orderDialog.close());
+    orderForm.addEventListener('submit', e => {
+      e.preventDefault();
       const agreement = document.getElementById('order-agreement');
-      if (agreement && !agreement.checked) {
-        agreement.reportValidity();
-        return;
-      }
-
+      if (agreement && !agreement.checked) { agreement.reportValidity(); return; }
       successMessage.hidden = false;
       orderForm.reset();
-
-      setTimeout(() => {
-        successMessage.hidden = true;
-        orderDialog.close();
-      }, 2000);
+      setTimeout(() => { successMessage.hidden = true; orderDialog.close(); }, 2000);
     });
-
-    orderDialog.addEventListener('click', (event) => {
-      if (event.target === orderDialog) {
-        orderDialog.close();
-      }
-    });
-
-    orderDialog.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        e.preventDefault();
-        orderDialog.close();
-      }
-    });
-
-    orderDialog.addEventListener('close', () => {
-      successMessage.hidden = true;
-    });
+    orderDialog.addEventListener('click', e => { if (e.target === orderDialog) orderDialog.close(); });
+    orderDialog.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); orderDialog.close(); } });
+    orderDialog.addEventListener('close', () => { successMessage.hidden = true; });
   }
 
-  // ==========================================================
-  // 4. ИЗБРАННОЕ (localStorage)
-  // ==========================================================
-  (function () {
-    const KEY = 'leonardo_favorites';
-    const countEl = document.getElementById('favorites-count');
-
-    function getFavorites() {
-      try {
-        const data = localStorage.getItem(KEY);
-        return data ? JSON.parse(data) : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function saveFavorites(list) {
-      localStorage.setItem(KEY, JSON.stringify(list));
-      updateCount();
-    }
-
-    function updateCount() {
-      if (countEl) countEl.textContent = getFavorites().length;
-    }
-
-    document.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-favorite]');
-      if (!btn) return;
-      e.preventDefault();
-
-      const title = btn.dataset.favorite;
-      const list = getFavorites();
-      const index = list.findIndex(item => item.title === title);
-
-      if (index === -1) {
-        list.push({
-          title,
-          price: btn.dataset.price || '',
-          image: btn.dataset.image || ''
-        });
-        btn.classList.add('is-favorite');
-        btn.textContent = '♥';
-        btn.setAttribute('aria-pressed', 'true');
-        showToast(`«${title}» добавлен в избранное`, 'info');
-      } else {
-        list.splice(index, 1);
-        btn.classList.remove('is-favorite');
-        btn.textContent = '♡';
-        btn.setAttribute('aria-pressed', 'false');
-        showToast(`«${title}» удалён из избранного`, 'warning');
-      }
-
-      saveFavorites(list);
-    });
-
-    document.querySelectorAll('[data-favorite]').forEach(btn => {
-      const list = getFavorites();
-      if (list.some(item => item.title === btn.dataset.favorite)) {
-        btn.classList.add('is-favorite');
-        btn.textContent = '♥';
-        btn.setAttribute('aria-pressed', 'true');
-      } else {
-        btn.classList.remove('is-favorite');
-        btn.textContent = '♡';
-        btn.setAttribute('aria-pressed', 'false');
-      }
-    });
-
-    updateCount();
-  })();
-
-  // ==========================================================
-  // 5. ВИДЖЕТ ЧАТА
-  // ==========================================================
-  (function () {
-    const widget = document.getElementById('chat-widget');
-    if (!widget) return;
-
-    const toggle = document.getElementById('chat-toggle');
-    const panel = document.getElementById('chat-panel');
-    const closeBtn = document.getElementById('chat-close');
-    const form = document.getElementById('chat-form');
-    const input = document.getElementById('chat-input');
-    const messages = document.getElementById('chat-messages');
-
-    if (!toggle || !panel || !closeBtn || !form || !input || !messages) return;
-
-    toggle.addEventListener('click', () => {
-      panel.hidden = !panel.hidden;
-      if (!panel.hidden && input) input.focus();
-    });
-
-    closeBtn.addEventListener('click', () => {
-      panel.hidden = true;
-    });
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
-
-      const userMsg = document.createElement('p');
-      userMsg.className = 'chat-widget__message chat-widget__message--user';
-      userMsg.textContent = text;
-      messages.appendChild(userMsg);
-
-      input.value = '';
-      messages.scrollTop = messages.scrollHeight;
-
-      setTimeout(() => {
-        const botMsg = document.createElement('p');
-        botMsg.className = 'chat-widget__message chat-widget__message--bot';
-        botMsg.textContent = 'Спасибо за сообщение! Консультант скоро ответит.';
-        messages.appendChild(botMsg);
-        messages.scrollTop = messages.scrollHeight;
-      }, 800);
-    });
-  })();
-
-  // ==========================================================
-  // 6. ПОИСК ВНУТРИ КАТЕГОРИИ
-  // ==========================================================
-  (function () {
-    const form = document.querySelector('.site-search');
-    if (!form) return;
-
-    const input = form.querySelector('input[name="q"]');
-    const cards = document.querySelectorAll('.products-grid .product-card');
-    if (!input || !cards.length) return;
-
-    const search = (query) => {
-      const q = query.trim().toLowerCase();
-      cards.forEach(card => {
-        const title = card.querySelector('.product-card__title')?.textContent.toLowerCase() || '';
-        card.style.display = title.includes(q) ? '' : 'none';
-      });
-      if (!q) {
-        cards.forEach(c => c.style.display = '');
-      }
-    };
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      search(input.value);
-    });
-
-    input.addEventListener('input', () => search(input.value));
-  })();
-
-  // ==========================================================
-  // 7. ОТОБРАЖЕНИЕ ИЗБРАННОГО НА favorites.html
-  // ==========================================================
-  (function () {
-    const listEl = document.getElementById('favorites-list');
-    const emptyEl = document.getElementById('favorites-empty');
-    if (!listEl) return;
-
-    const KEY = 'leonardo_favorites';
-
-    function getFavorites() {
-      try {
-        const data = localStorage.getItem(KEY);
-        return data ? JSON.parse(data) : [];
-      } catch {
-        return [];
-      }
-    }
-
-    function render() {
-      const items = getFavorites();
-      listEl.innerHTML = '';
-
-      if (!items.length) {
-        if (emptyEl) emptyEl.hidden = false;
-        return;
-      }
-      if (emptyEl) emptyEl.hidden = true;
-
-      items.forEach(item => {
-        const card = document.createElement('article');
-        card.className = 'product-card';
-        card.innerHTML = `
-          <h3 class="product-card__title">${item.title}</h3>
-          <p class="product-card__price">Цена: ${item.price} руб.</p>
-          ${item.image ? `<img src="${item.image}" alt="${item.title}" class="product-card__image">` : ''}
-          <div class="product-card__actions">
-            <button class="button button--secondary product-card__button" data-remove-favorite="${item.title}">
-              Убрать из избранного
-            </button>
-          </div>
-        `;
-        listEl.appendChild(card);
-      });
-    }
-
-    listEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-remove-favorite]');
-      if (!btn) return;
-      const title = btn.dataset.removeFavorite;
-      const items = getFavorites().filter(item => item.title !== title);
-      localStorage.setItem(KEY, JSON.stringify(items));
-      render();
-      showToast(`«${title}» удалён из избранного`, 'warning');
-
-      const countEl = document.getElementById('favorites-count');
-      if (countEl) countEl.textContent = items.length;
-    });
-
-    render();
-  })();
-
-  // ==========================================================
-  // 8. АНИМАЦИЯ ПРИ ПРОКРУТКЕ (SCROLL REVEAL)
-  // ==========================================================
-  const reveals = document.querySelectorAll('.section, .hero, .folder-card, .product-card, .faq__item, .accordion');
-
-  function checkReveal() {
-    const windowHeight = window.innerHeight;
-    const elementVisible = 150;
-
-    reveals.forEach(element => {
-      const elementTop = element.getBoundingClientRect().top;
-      if (elementTop < windowHeight - elementVisible) {
-        element.classList.add('active');
-      }
-    });
-  }
-
-  reveals.forEach(el => el.classList.add('reveal'));
-
-  window.addEventListener('scroll', checkReveal);
-  checkReveal();
-
-  // ==========================================================
-  // 9. КОРЗИНА — ОБЩИЕ ФУНКЦИИ
-  // ==========================================================
-  const CART_KEY = 'cart';
-
-  function getCart() {
-    try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; }
-    catch { return []; }
-  }
-
-  function saveCart(cart) {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
-    updateCartCount();
-  }
-
-  function updateCartCount() {
-    const countEl = document.getElementById('cart-count');
-    if (!countEl) return;
-    const total = getCart().reduce((s, i) => s + (i.qty || 1), 0);
-    countEl.textContent = String(total);
-  }
-
-  function addToCart(product) {
-    const cart = getCart();
-    const existing = cart.find(item => item.id === product.id);
-    if (existing) {
-      existing.qty = (existing.qty || 1) + 1;
+  // --- go ---
+  window.go = function(target) {
+    if (typeof target === 'number') { history.go(target); return; }
+    if (typeof target !== 'string') return;
+    if (/^(https?:\/\/|\/|[\w-]+\.html)/.test(target)) { window.location.href = target; return; }
+    const el = document.querySelector(target);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (target.startsWith('#')) history.replaceState(null, '', target);
     } else {
-      cart.push({ ...product, qty: 1 });
+      console.warn('go: элемент не найден:', target);
     }
-    saveCart(cart);
-  }
+  };
+  window.scrollTop = function() { window.scrollTo({ top: 0, behavior: 'smooth' }); };
 
-  // Делаем addToCart глобальной, чтобы её можно было использовать в других местах
-  window.addToCart = addToCart;
+  // ==========================================================
+  // 2. REACT-ФИЧИ
+  // ==========================================================
+  Promise.all([
+    loadScript('https://unpkg.com/react@18/umd/react.development.js'),
+    loadScript('https://unpkg.com/react-dom@18/umd/react-dom.development.js'),
+    loadScript('https://unpkg.com/@babel/standalone/babel.min.js')
+  ]).then(() => {
+    const jsx = `
+      const { useState, useEffect, useCallback, useRef } = React;
 
-  // Обновить счётчик корзины при загрузке на любой странице
-  updateCartCount();
+      // ----- Тема -----
+      function useTheme(showToast) {
+        const [theme, setTheme] = useState(() => localStorage.getItem('leonardo_theme') || 'light');
+        useEffect(() => {
+          if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+          else document.documentElement.removeAttribute('data-theme');
+          localStorage.setItem('leonardo_theme', theme);
+        }, [theme]);
+        const toggleTheme = () => {
+          const next = theme === 'dark' ? 'light' : 'dark';
+          setTheme(next);
+          showToast(next === 'dark' ? 'Тёмная тема включена' : 'Светлая тема включена', 'info');
+        };
+        return { theme, toggleTheme };
+      }
 
-  // Клики по кнопкам «В корзину» в карточках каталога
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.add-to-cart');
-    if (!btn) return;
-    const product = {
-      id: btn.dataset.id || '',
-      name: btn.dataset.name || 'Товар',
-      price: Number(btn.dataset.price || 0),
-      image: btn.dataset.image || ''
-    };
-    addToCart(product);
-    showToast(`«${product.name}» добавлен в корзину`, 'success');
-    const originalText = btn.textContent;
-    btn.textContent = 'Добавлено ✓';
-    setTimeout(() => { btn.textContent = originalText; }, 1200);
+      // ----- Тосты -----
+      function useToasts() {
+        const [toasts, setToasts] = useState([]);
+        const showToast = useCallback((message, type = 'success') => {
+          const id = Date.now() + Math.random();
+          setToasts(prev => [...prev, { id, message, type }]);
+          setTimeout(() => setToasts(prev => prev.filter(t => t.id !== id)), 2500);
+        }, []);
+        return { toasts, showToast };
+      }
+
+      // ----- Корзина -----
+      function useCart(showToast) {
+        const [cart, setCart] = useState(() => {
+          try { return JSON.parse(localStorage.getItem('cart')) || []; } catch { return []; }
+        });
+        useEffect(() => {
+          localStorage.setItem('cart', JSON.stringify(cart));
+          const el = document.getElementById('cart-count');
+          if (el) el.textContent = String(cart.reduce((s, i) => s + (i.qty || 1), 0));
+        }, [cart]);
+        const addToCart = useCallback((product) => {
+          setCart(prev => {
+            const existing = prev.find(i => i.id === product.id);
+            if (existing) return prev.map(i => i.id === product.id ? { ...i, qty: (i.qty || 1) + 1 } : i);
+            return [...prev, { ...product, qty: 1 }];
+          });
+          showToast('«' + product.name + '» добавлен в корзину', 'success');
+        }, [showToast]);
+        const removeFromCart = useCallback((id) => {
+          setCart(prev => prev.filter(i => i.id !== id));
+          showToast('Товар удалён из корзины', 'warning');
+        }, [showToast]);
+        const clearCart = useCallback(() => { setCart([]); showToast('Корзина очищена', 'info'); }, [showToast]);
+        const total = cart.reduce((s, i) => s + i.price * (i.qty || 1), 0);
+        return { cart, addToCart, removeFromCart, clearCart, total };
+      }
+
+      // ----- Избранное -----
+      function useFavorites(showToast) {
+        const [favorites, setFavorites] = useState(() => {
+          try { return JSON.parse(localStorage.getItem('leonardo_favorites')) || []; } catch { return []; }
+        });
+        useEffect(() => {
+          localStorage.setItem('leonardo_favorites', JSON.stringify(favorites));
+          const el = document.getElementById('favorites-count');
+          if (el) el.textContent = String(favorites.length);
+        }, [favorites]);
+        const toggleFavorite = useCallback((item) => {
+          setFavorites(prev => {
+            const exists = prev.some(f => f.title === item.title);
+            if (exists) {
+              showToast('«' + item.title + '» удалён из избранного', 'warning');
+              return prev.filter(f => f.title !== item.title);
+            }
+            showToast('«' + item.title + '» добавлен в избранное', 'info');
+            return [...prev, item];
+          });
+        }, [showToast]);
+        return { favorites, toggleFavorite };
+      }
+
+      // ----- Личный кабинет -----
+      function useProfile() {
+        const [profile, setProfile] = useState(() => {
+          try {
+            const saved = JSON.parse(localStorage.getItem('leonardo_profile'));
+            return saved || { name: 'Полякова Дарья', email: 'dashasun2007@mail.ru', phone: '+7 (900) 123-45-67' };
+          } catch {
+            return { name: 'Полякова Дарья', email: 'dashasun2007@mail.ru', phone: '+7 (900) 123-45-67' };
+          }
+        });
+        const saveProfile = (next) => {
+          setProfile(next);
+          localStorage.setItem('leonardo_profile', JSON.stringify(next));
+        };
+        return { profile, saveProfile };
+      }
+
+      // ----- Чат -----
+      function useChat() {
+        const [messages, setMessages] = useState([
+          { id: 1, from: 'bot', text: 'Здравствуйте! Чем могу помочь?' }
+        ]);
+        const sendMessage = (text) => {
+          if (!text.trim()) return;
+          const userMsg = { id: Date.now(), from: 'user', text: text.trim() };
+          setMessages(prev => [...prev, userMsg]);
+          setTimeout(() => {
+            setMessages(prev => [...prev, { id: Date.now() + 1, from: 'bot', text: 'Спасибо за сообщение! Консультант скоро ответит.' }]);
+          }, 800);
+        };
+        return { messages, sendMessage };
+      }
+
+      // ----- UI -----
+      function ToastContainer({ toasts }) {
+        return React.createElement(
+          'div', { className: 'toast-container', 'aria-live': 'polite' },
+          toasts.map(t => React.createElement('div', { key: t.id, className: 'toast toast--' + t.type }, t.message))
+        );
+      }
+
+      function ChatWidget() {
+        const [open, setOpen] = useState(false);
+        const { messages, sendMessage } = useChat();
+        const [input, setInput] = useState('');
+        const messagesRef = useRef(null);
+        useEffect(() => {
+          if (messagesRef.current) messagesRef.current.scrollTop = messagesRef.current.scrollHeight;
+        }, [messages]);
+        const onSubmit = (e) => { e.preventDefault(); sendMessage(input); setInput(''); };
+        return React.createElement(
+          'div', { className: 'chat-widget', id: 'chat-widget' },
+          React.createElement('button', { className: 'chat-widget__toggle', onClick: () => setOpen(o => !o) }, '💬'),
+          open && React.createElement(
+            'div', { className: 'chat-widget__panel' },
+            React.createElement('div', { className: 'chat-widget__header' },
+              React.createElement('strong', null, 'Чат с консультантом'),
+              React.createElement('button', { className: 'chat-widget__close', onClick: () => setOpen(false) }, '×')
+            ),
+            React.createElement('div', { className: 'chat-widget__messages', ref: messagesRef },
+              messages.map(m => React.createElement('p', { key: m.id, className: 'chat-widget__message chat-widget__message--' + m.from }, m.text))
+            ),
+            React.createElement('form', { className: 'chat-widget__form', onSubmit },
+              React.createElement('input', { className: 'chat-widget__input', value: input, onChange: e => setInput(e.target.value), placeholder: 'Напишите сообщение...' }),
+              React.createElement('button', { className: 'chat-widget__send', type: 'submit' }, '→')
+            )
+          )
+        );
+      }
+
+      function AccountPanel({ profile, onSave }) {
+        const [form, setForm] = useState(profile);
+        useEffect(() => setForm(profile), [profile]);
+        return React.createElement(
+          'section', { className: 'section' },
+          React.createElement('h2', null, 'Личный кабинет'),
+          React.createElement('form', { onSubmit: e => { e.preventDefault(); onSave(form); } },
+            React.createElement('div', { className: 'order-form__field' },
+              React.createElement('label', { className: 'order-form__label', htmlFor: 'acc-name' }, 'Имя'),
+              React.createElement('input', { id: 'acc-name', className: 'order-form__input', value: form.name, onChange: e => setForm({ ...form, name: e.target.value }) })
+            ),
+            React.createElement('div', { className: 'order-form__field' },
+              React.createElement('label', { className: 'order-form__label', htmlFor: 'acc-email' }, 'E-mail'),
+              React.createElement('input', { id: 'acc-email', className: 'order-form__input', value: form.email, onChange: e => setForm({ ...form, email: e.target.value }) })
+            ),
+            React.createElement('div', { className: 'order-form__field' },
+              React.createElement('label', { className: 'order-form__label', htmlFor: 'acc-phone' }, 'Телефон'),
+              React.createElement('input', { id: 'acc-phone', className: 'order-form__input', value: form.phone, onChange: e => setForm({ ...form, phone: e.target.value }) })
+            ),
+            React.createElement('div', { className: 'order-form__actions' },
+              React.createElement('button', { className: 'button button--primary', type: 'submit' }, 'Сохранить')
+            )
+          )
+        );
+      }
+
+      // ----- Корневой компонент -----
+      function App() {
+        const { toasts, showToast } = useToasts();
+        const { theme, toggleTheme } = useTheme(showToast);
+        const { cart, addToCart, removeFromCart, clearCart, total } = useCart(showToast);
+        const { favorites, toggleFavorite } = useFavorites(showToast);
+        const { profile, saveProfile } = useProfile();
+
+        // Привязка существующей кнопки #theme-toggle к React-хуку
+        useEffect(() => {
+          const btn = document.getElementById('theme-toggle');
+          if (!btn) return;
+          btn.addEventListener('click', toggleTheme);
+          return () => btn.removeEventListener('click', toggleTheme);
+        }, [toggleTheme]);
+
+        // Анимация появления
+        useEffect(() => {
+          const els = document.querySelectorAll('.section, .hero, .folder-card, .product-card, .faq__item, .accordion');
+          els.forEach(el => el.classList.add('reveal'));
+          const check = () => {
+            const h = window.innerHeight;
+            els.forEach(el => {
+              if (el.getBoundingClientRect().top < h - 150) el.classList.add('active');
+            });
+          };
+          window.addEventListener('scroll', check);
+          check();
+          return () => window.removeEventListener('scroll', check);
+        }, []);
+
+        // Делегирование кликов по старым кнопкам
+        useEffect(() => {
+          const onAdd = (e) => {
+            const btn = e.target.closest('.add-to-cart');
+            if (!btn) return;
+            addToCart({
+              id: btn.dataset.id || '',
+              name: btn.dataset.name || 'Товар',
+              price: Number(btn.dataset.price || 0),
+              image: btn.dataset.image || ''
+            });
+          };
+          const onFav = (e) => {
+            const btn = e.target.closest('[data-favorite]');
+            if (!btn) return;
+            e.preventDefault();
+            toggleFavorite({
+              title: btn.dataset.favorite,
+              price: btn.dataset.price || '',
+              image: btn.dataset.image || ''
+            });
+          };
+          document.addEventListener('click', onAdd);
+          document.addEventListener('click', onFav);
+          return () => {
+            document.removeEventListener('click', onAdd);
+            document.removeEventListener('click', onFav);
+          };
+        }, [addToCart, toggleFavorite]);
+
+        const hasAccount = !!document.getElementById('account-root');
+
+        return React.createElement(
+          React.Fragment,
+          null,
+          React.createElement(ToastContainer, { toasts }),
+          React.createElement(ChatWidget),
+          hasAccount && React.createElement(AccountPanel, { profile, onSave: saveProfile })
+        );
+      }
+
+      // Создаём контейнер и монтируем App один раз
+      if (!document.getElementById('react-root')) {
+        const el = document.createElement('div');
+        el.id = 'react-root';
+        document.body.appendChild(el);
+      }
+      const root = ReactDOM.createRoot(document.getElementById('react-root'));
+      root.render(React.createElement(App));
+    `;
+
+    const transformed = Babel.transform(jsx, { presets: ['react'] }).code;
+    // eslint-disable-next-line no-eval
+    (0, eval)(transformed);
+  }).catch(err => {
+    console.error('React не загрузился:', err);
   });
-
-  // ==========================================================
-  // 10. КОРЗИНА — СТРАНИЦА cart.html
-  // ==========================================================
-  (function initCartPage() {
-    const itemsEl = document.getElementById('cart-items');
-    if (!itemsEl) return; // не страница корзины
-
-    const emptyEl = document.getElementById('cart-empty');
-    const summaryEl = document.getElementById('cart-summary');
-    const totalEl = document.getElementById('cart-total');
-    const checkoutForm = document.getElementById('checkout-form');
-    const successEl = document.getElementById('cart-success');
-
-    function renderCart() {
-      const cart = getCart();
-      itemsEl.innerHTML = '';
-
-      if (!cart.length) {
-        emptyEl.hidden = false;
-        summaryEl.hidden = true;
-        checkoutForm.hidden = true;
-        return;
-      }
-
-      emptyEl.hidden = true;
-      summaryEl.hidden = false;
-
-      cart.forEach((item) => {
-        const row = document.createElement('article');
-        row.className = 'cart-item';
-        row.innerHTML = `
-          <img class="cart-item__img" src="${item.image || ''}" alt="">
-          <div class="cart-item__info">
-            <h3 class="cart-item__title">${item.name}</h3>
-            <p class="cart-item__price">${item.price} руб.</p>
-          </div>
-          <div class="cart-item__qty">
-            <button type="button" data-act="dec" data-id="${item.id}" aria-label="Уменьшить количество">−</button>
-            <span>${item.qty || 1}</span>
-            <button type="button" data-act="inc" data-id="${item.id}" aria-label="Увеличить количество">+</button>
-          </div>
-          <p class="cart-item__sum">${item.price * (item.qty || 1)} руб.</p>
-          <button type="button" class="cart-item__remove" data-act="remove" data-id="${item.id}" aria-label="Удалить товар">×</button>
-        `;
-        itemsEl.appendChild(row);
-      });
-
-      const total = cart.reduce((s, i) => s + i.price * (i.qty || 1), 0);
-      totalEl.textContent = String(total);
-    }
-
-    itemsEl.addEventListener('click', (e) => {
-      const btn = e.target.closest('[data-act]');
-      if (!btn) return;
-      const id = btn.dataset.id;
-      const act = btn.dataset.act;
-      const cart = getCart();
-      const item = cart.find((i) => i.id === id);
-      if (!item) return;
-
-      if (act === 'inc') item.qty = (item.qty || 1) + 1;
-      if (act === 'dec') item.qty = Math.max(1, (item.qty || 1) - 1);
-      if (act === 'remove') {
-        const idx = cart.indexOf(item);
-        cart.splice(idx, 1);
-        showToast(`«${item.name}» удалён из корзины`, 'warning');
-      }
-
-      saveCart(cart);
-      renderCart();
-    });
-
-    document.getElementById('clear-cart')?.addEventListener('click', () => {
-      saveCart([]);
-      renderCart();
-      showToast('Корзина очищена', 'info');
-    });
-
-    document.getElementById('checkout')?.addEventListener('click', () => {
-      checkoutForm.hidden = false;
-      checkoutForm.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-
-    document.getElementById('cancel-checkout')?.addEventListener('click', () => {
-      checkoutForm.hidden = true;
-    });
-
-    checkoutForm?.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!checkoutForm.checkValidity()) {
-        checkoutForm.reportValidity();
-        return;
-      }
-      saveCart([]);
-      renderCart();
-      checkoutForm.hidden = true;
-      successEl.hidden = false;
-      checkoutForm.reset();
-      showToast('Заказ успешно оформлен!', 'success');
-    });
-
-    renderCart();
-  })();
 });
-
-// ==========================================================
-// 11. НАВИГАЦИОННЫЕ ФУНКЦИИ — ДОБАВЛЕНО
-// ==========================================================
-
-/**
- * go('#selector') — плавный скролл к элементу.
- * go('https://...') — переход по URL.
- * go('page.html') — переход на страницу.
- * go(-1) — назад по истории.
- * go(1) — вперёд по истории.
- */
-window.go = function(target) {
-  if (typeof target === 'number') {
-    history.go(target);
-    return;
-  }
-  if (typeof target !== 'string') return;
-
-  // Если это URL (начинается с http, / или содержит .html)
-  if (/^(https?:\/\/|\/|[\w-]+\.html)/.test(target)) {
-    window.location.href = target;
-    return;
-  }
-
-  // Иначе — скролл к селектору
-  const el = document.querySelector(target);
-  if (el) {
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (target.startsWith('#')) {
-      history.replaceState(null, '', target);
-    }
-  } else {
-    console.warn('go: элемент не найден:', target);
-  }
-};
-
-/**
- * scrollTop() — плавно прокручивает страницу наверх.
- * Можно использовать в onclick или из других скриптов:
- * <button onclick="scrollTop()">Наверх</button>
- */
-window.scrollTop = function() {
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-};
